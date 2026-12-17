@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b5e38" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
+  <title>Jaya Parameswar Traders | జయ పరమేశ్వర ట్రేడర్స్</title>
+  <style>
+    :root {
+      --bg:#f1f5f9; --card:#ffffff; --dark:#0f172a; --muted:#64748b; --border:#e2e8f0;
+      --teal:#0b5e38; --teal-l:#ccfbf1; --green:#15803d; --green-l:#dcfce7;
+      --red:#dc2626; --red-l:#fee2e2; --amber:#b45309; --amber-l:#fef3c7; --blue:#1d4ed8; --blue-l:#dbeafe;
+    }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; background:var(--bg); color:var(--dark); padding-bottom:84px; }
+    header { background:linear-gradient(135deg,#062f15 0%,#0b5e38 65%,#14532d 100%); border-bottom:2px solid #eab308; color:#fff; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:30; box-shadow:0 2px 8px rgba(15,23,42,0.18); }
+    .hdr-left { display:flex; align-items:center; gap:10px; }
+    .hdr-logo { width:38px; height:38px; border-radius:9px; border:1.5px solid #facc15; background:#073b1a; object-fit:cover; }
+    header h1 { margin:0; font-size:16px; line-height:1.2; }
+    .hdr-sub { font-size:11px; opacity:0.85; }
+    .hdr-actions { display:flex; gap:8px; align-items:center; }
+    .lang-btn { background:rgba(255,255,255,0.18); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:18px; padding:5px 12px; font-weight:700; font-size:12px; cursor:pointer; }
+    .sync-dot { width:10px; height:10px; border-radius:50%; display:inline-block; background:#22c55e; border:2px solid #fff; }
+    .sync-dot.off { background:#f59e0b; }
+    .sync-dot.err { background:#ef4444; }
+    .ota-banner { background:#15803d; color:#fff; padding:10px 14px; text-align:center; font-size:13px; font-weight:700; cursor:pointer; display:none; }
+    .status-bar { font-size:12px; padding:6px 12px; background:#e2e8f0; color:#334155; display:flex; justify-content:space-between; align-items:center; }
+    main { padding:12px; max-width:760px; margin:0 auto; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(15,23,42,0.05); }
+    .card-title { font-size:14px; font-weight:700; margin:0 0 10px 0; display:flex; justify-content:space-between; align-items:center; }
+    .onboard { background:linear-gradient(135deg,#ecfeff 0%,#f0fdf4 100%); border:1px solid #99f6e4; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--teal); border-radius:12px; padding:11px 12px; box-shadow:0 1px 2px rgba(0,0,0,0.04); }
+    .kpi.green { border-left-color:var(--green); }
+    .kpi.red { border-left-color:var(--red); }
+    .kpi.amber { border-left-color:var(--amber); }
+    .kpi.blue { border-left-color:var(--blue); }
+    .kpi-lbl { font-size:11px; color:var(--muted); font-weight:600; }
+    .kpi-val { font-size:18px; font-weight:800; margin-top:3px; }
+    .kpi-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+    .pills { display:flex; gap:6px; margin-bottom:10px; overflow-x:auto; padding-bottom:2px; }
+    .pill { border:1px solid var(--border); background:#fff; padding:6px 12px; border-radius:18px; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; color:#334155; }
+    .pill.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:700; }
+    .b-green { background:var(--green-l); color:var(--green); }
+    .b-red { background:var(--red-l); color:var(--red); }
+    .b-amber { background:var(--amber-l); color:var(--amber); }
+    .b-blue { background:var(--blue-l); color:var(--blue); }
+    label { display:block; font-size:12px; font-weight:700; margin-top:10px; color:#334155; }
+    input, select { width:100%; padding:10px; margin-top:4px; border:1px solid #cbd5e1; border-radius:9px; font-size:14px; background:#fff; color:var(--dark); }
+    input:focus, select:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(15,118,110,0.12); }
+    .calc-preview { background:var(--teal-l); color:#115e59; padding:10px 12px; border-radius:10px; font-size:14px; font-weight:800; margin-top:10px; display:flex; justify-content:space-between; }
+    .btn { width:100%; background:var(--teal); color:#fff; border:none; padding:12px; border-radius:10px; font-size:14px; font-weight:700; margin-top:12px; cursor:pointer; }
+    .btn-sm { padding:6px 10px; font-size:12px; border-radius:8px; border:none; font-weight:700; cursor:pointer; }
+    .btn-green { background:var(--green); color:#fff; }
+    .btn-blue { background:var(--blue); color:#fff; }
+    .btn-red { background:var(--red); color:#fff; }
+    .btn-sec { background:#334155; color:#fff; }
+    .btn-out { background:#fff; color:var(--dark); border:1px solid #cbd5e1; }
+    .row-item { border-bottom:1px solid var(--border); padding:10px 0; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .row-item:last-child { border-bottom:none; }
+    .tbl { width:100%; border-collapse:collapse; font-size:12px; }
+    .tbl th { text-align:left; padding:7px 6px; background:#f8fafc; border-bottom:2px solid var(--border); color:#475569; }
+    .tbl td { padding:7px 6px; border-bottom:1px solid var(--border); }
+    .tbl tr:nth-child(even) { background:#f8fafc; }
+    .num { text-align:right; font-variant-numeric:tabular-nums; }
+    .bar-wrap { margin-bottom:8px; }
+    .bar-lbl { display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px; font-weight:600; }
+    .bar-track { height:10px; background:#e2e8f0; border-radius:6px; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:6px; transition:width 0.3s; }
+    nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--border); display:flex; z-index:30; box-shadow:0 -2px 8px rgba(15,23,42,0.06); }
+    nav button { flex:1; border:none; background:none; padding:9px 2px 10px; font-size:11px; color:var(--muted); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    nav button.active { color:var(--teal); font-weight:800; border-top:3px solid var(--teal); }
+    .hidden { display:none !important; }
+    .toast { position:fixed; top:66px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:9px 16px; border-radius:20px; font-size:13px; font-weight:600; z-index:50; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.2); max-width:90%; text-align:center; }
+    .custom-range { display:flex; gap:8px; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+
+<div id="otaBanner" class="ota-banner" onclick="location.reload()">🚀 Update Available — Tap to Reload (No Reinstall Needed)</div>
+<div id="toast" class="toast"></div>
+
+<header>
+  <div class="hdr-left">
+    <img src="./icon-192.png" class="hdr-logo" alt="Logo" onerror="this.style.display='none'" />
+    <div>
+      <h1 id="t_title">Jaya Parameswar Traders</h1>
+      <div class="hdr-sub" id="t_sub">Inventory & Financial Tracker</div>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <span id="syncDot" class="sync-dot off" title="Sync Status"></span>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">తెలుగు</button>
+  </div>
+</header>
+
+<div class="status-bar">
+  <span id="syncStatus">Ready</span>
+  <span id="queueBadge" class="badge b-amber hidden">0 queued</span>
+</div>
+
+<main>
+  <!-- 1. DASHBOARD -->
+  <section id="tab-dash">
+    <div id="emptyOnboard" class="card onboard hidden">
+      <div class="card-title"><span id="ob_hdr">Welcome — Start Your Live Ledger</span></div>
+      <p style="font-size:12px;color:#334155;margin:0 0 10px 0;" id="ob_txt">No transactions yet. Connect your Google Sheet in Sync, enter your Opening Balances, and add your first Party or Trade.</p>
+      <div class="grid2">
+        <button class="btn-sm btn-blue" style="padding:10px;" onclick="showTab('set', document.getElementById('n_set'))" id="ob_btn1">⚙️ Connect Sheet</button>
+        <button class="btn-sm btn-green" style="padding:10px;" onclick="showTab('add', document.getElementById('n_add'))" id="ob_btn2">➕ First Entry</button>
+      </div>
+    </div>
+
+    <div class="pills" id="periodPills">
+      <button class="pill" data-p="daily" onclick="setPeriod('daily', this)" id="p_daily">Daily</button>
+      <button class="pill" data-p="weekly" onclick="setPeriod('weekly', this)" id="p_weekly">Weekly</button>
+      <button class="pill" data-p="monthly" onclick="setPeriod('monthly', this)" id="p_monthly">Monthly</button>
+      <button class="pill" data-p="yearly" onclick="setPeriod('yearly', this)" id="p_yearly">Yearly</button>
+      <button class="pill" data-p="fy" onclick="setPeriod('fy', this)" id="p_fy">FY Apr–Mar</button>
+      <button class="pill" data-p="custom" onclick="setPeriod('custom', this)" id="p_custom">Custom</button>
+      <button class="pill active" data-p="all" onclick="setPeriod('all', this)" id="p_all">All</button>
+    </div>
+    <div id="customRangeBox" class="custom-range hidden">
+      <input type="date" id="c_start" onchange="renderDash()" />
+      <input type="date" id="c_end" onchange="renderDash()" />
+    </div>
+
+    <div class="grid2" style="margin-bottom:10px;">
+      <div class="kpi"><div class="kpi-lbl" id="k_sales_lbl">Total Sales</div><div class="kpi-val" id="k_sales">₹0</div><div class="kpi-sub" id="k_sales_sub"></div></div>
+      <div class="kpi green"><div class="kpi-lbl" id="k_np_lbl">Est. Net Profit</div><div class="kpi-val" style="color:var(--green)" id="k_np">₹0</div><div class="kpi-sub" id="k_np_sub"></div></div>
+      <div class="kpi blue"><div class="kpi-lbl" id="k_cash_lbl">Closing Cash</div><div class="kpi-val" style="color:var(--blue)" id="k_cash">₹0</div><div class="kpi-sub" id="k_cash_sub"></div></div>
+      <div class="kpi blue"><div class="kpi-lbl" id="k_bank_lbl">Closing Bank</div><div class="kpi-val" style="color:var(--blue)" id="k_bank">₹0</div><div class="kpi-sub" id="k_bank_sub"></div></div>
+      <div class="kpi amber"><div class="kpi-lbl" id="k_rec_lbl">Customer Due</div><div class="kpi-val" style="color:var(--amber)" id="k_rec">₹0</div><div class="kpi-sub" id="k_rec_sub"></div></div>
+      <div class="kpi red"><div class="kpi-lbl" id="k_pay_lbl">Total Payables</div><div class="kpi-val" style="color:var(--red)" id="k_pay">₹0</div><div class="kpi-sub" id="k_pay_sub"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="pnl_hdr">Profit & Loss Snapshot</span><span id="pnl_gm_badge" class="badge b-green">0% GM</span></div>
+      <div id="pnlBars"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="chart_hdr">Monthly Sales vs Collections</span></div>
+      <div id="monthlyChart"></div>
+    </div>
+  </section>
+
+  <!-- 2. ENTRY & LEDGER -->
+  <section id="tab-add" class="hidden">
+    <div class="card">
+      <div class="card-title"><span id="add_hdr">Add New Entry</span><span id="editBanner" class="badge b-amber hidden">Editing</span></div>
+      <label id="l_etype">Entry Type</label>
+      <select id="entryType" onchange="cancelEdit(false); renderForm()"></select>
+      <div id="dynamicForm"></div>
+      <div id="calcPreview" class="calc-preview hidden"><span id="calcLbl">Calculated Total</span><span id="calcVal">₹0</span></div>
+      <button class="btn" onclick="submitEntry()" id="b_save">Save & Sync to Sheet</button>
+      <button class="btn btn-out hidden" onclick="cancelEdit(true)" id="b_cancel">Cancel Edit</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="led_hdr">Recent Ledger (Edit / Delete)</span></div>
+      <input type="search" id="ledSearch" placeholder="Search party, grade, ID..." oninput="renderLedger()" style="margin-bottom:8px;" />
+      <div id="ledgerList"></div>
+    </div>
+  </section>
+
+  <!-- 3. STOCK & YIELD -->
+  <section id="tab-stock" class="hidden">
+    <div class="grid2" style="margin-bottom:10px;">
+      <div class="kpi"><div class="kpi-lbl" id="st_rcn_lbl">Closing RCN Stock</div><div class="kpi-val" id="st_rcn_kg">0 kg</div><div class="kpi-sub" id="st_rcn_val">₹0</div></div>
+      <div class="kpi green"><div class="kpi-lbl" id="st_kern_lbl">Closing Kernel Stock</div><div class="kpi-val" id="st_kern_kg">0 kg</div><div class="kpi-sub" id="st_kern_val">₹0</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="st_grd_hdr">16-Grade Kernel Stock & Valuation</span><span id="st_yield_badge" class="badge b-green">Yield 0%</span></div>
+      <div style="overflow-x:auto;">
+        <table class="tbl">
+          <thead><tr><th id="th_g">Grade</th><th class="num" id="th_p">Prod</th><th class="num" id="th_s">Sold</th><th class="num" id="th_c">Stock</th><th class="num" id="th_v">Value (₹)</th></tr></thead>
+          <tbody id="gradeTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="st_bat_hdr">Processing Batches & Yield Alerts (15%–35%)</span></div>
+      <div id="batchList"></div>
+    </div>
+  </section>
+
+  <!-- 4. DUES, AGING & PARTIES -->
+  <section id="tab-dues" class="hidden">
+    <div class="pills">
+      <button class="pill active" onclick="setDuesMode('rec', this)" id="d_rec_btn">Customer Receivables</button>
+      <button class="pill" onclick="setDuesMode('pay', this)" id="d_pay_btn">Supplier & Proc Payables</button>
+      <button class="pill" onclick="setDuesMode('parties', this)" id="d_par_btn">Parties Directory</button>
+    </div>
+
+    <div id="agingCard" class="card">
+      <div class="card-title"><span id="ag_hdr">Aging Buckets</span><span id="ag_tot_badge" class="badge b-red">₹0</span></div>
+      <div id="agingBars"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="dues_list_hdr">Open Invoices</span></div>
+      <div id="duesList"></div>
+    </div>
+  </section>
+
+  <!-- 5. SYNC & SETTINGS -->
+  <section id="tab-set" class="hidden">
+    <div class="card">
+      <div class="card-title"><span id="set_sync_hdr">Google Sheets Real-Time Sync</span></div>
+      <label id="l_url">Google Apps Script Web App URL</label>
+      <input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      <label id="l_pin">Optional Security PIN (must match Code.gs APP_PIN)</label>
+      <input id="appPin" type="password" placeholder="Leave blank if no PIN set" />
+      <div class="grid2">
+        <button class="btn" onclick="saveAndSync()" id="b_sync">Test & Sync Now</button>
+        <button class="btn btn-sec" onclick="flushQueue(true)" id="b_retry">Retry Offline Queue</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="set_op_hdr">Opening Balances (Synced with Summary Tab)</span></div>
+      <div class="grid2">
+        <div><label id="l_orcn">Opening RCN (kg)</label><input id="o_rcn_kg" type="number" step="0.1" /></div>
+        <div><label id="l_orcnv">Opening RCN Value (₹)</label><input id="o_rcn_val" type="number" /></div>
+        <div><label id="l_ocash">Opening Cash (₹)</label><input id="o_cash" type="number" /></div>
+        <div><label id="l_obank">Opening Bank (₹)</label><input id="o_bank" type="number" /></div>
+        <div><label id="l_ocdue">Opening Cust. Due (₹)</label><input id="o_cust_due" type="number" /></div>
+        <div><label id="l_osdue">Opening Supp. Due (₹)</label><input id="o_supp_due" type="number" /></div>
+      </div>
+      <button class="btn btn-blue" onclick="saveOpenings()" id="b_save_op">Save Opening Balances</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span id="set_bk_hdr">Backup, Export & Upgrades</span></div>
+      <div class="grid2">
+        <button class="btn btn-out" onclick="exportBackup()" id="b_exp_json">Backup JSON</button>
+        <button class="btn btn-out" onclick="exportCSV()" id="b_exp_csv">Export Sales CSV</button>
+      </div>
+      <button class="btn btn-out" onclick="document.getElementById('importFile').click()" id="b_imp_json">Restore JSON Backup</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
+      <button id="installBtn" class="btn btn-green hidden" onclick="triggerInstall()">📲 Install Jaya Parameswar Traders App</button>
+      <p style="font-size:12px;color:var(--muted);margin:12px 0 0 0;" id="ver_txt">
+        Jaya Parameswar Traders • Version 5.1.0 • Production Build • Zero-reinstall OTA updates active.
+      </p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="showTab('dash', this)" id="n_dash"><span>📊</span><span id="nl_dash">Dashboard</span></button>
+  <button onclick="showTab('add', this)" id="n_add"><span>➕</span><span id="nl_add">Entry</span></button>
+  <button onclick="showTab('stock', this)" id="n_stock"><span>📦</span><span id="nl_stock">Stock</span></button>
+  <button onclick="showTab('dues', this)" id="n_dues"><span>⏰</span><span id="nl_dues">Dues</span></button>
+  <button onclick="showTab('set', this)" id="n_set"><span>⚙️</span><span id="nl_set">Sync</span></button>
+</nav>
+
+<script>
+'use strict';
+
+const GRADES = ["W180","W210","W240","W320","W400","W450","W500","W600","W900","JH","LWP","SWP","Splits","Broken","Baby Bits","Shell"];
+const EXP_HEADS = ["Wages","Electricity","Transport","Packing","Maintenance","Rent","Office","Other"];
+
+const I18N = {
+  en: {
+    t_title:"Jaya Parameswar Traders", t_sub:"Inventory & Financial Tracker", langBtn:"తెలుగు",
+    ob_hdr:"Welcome — Start Your Live Ledger", ob_txt:"No transactions yet. Connect your Google Sheet in Sync, set Opening Balances, and add your first Party or Trade.", ob_btn1:"⚙️ Connect Sheet", ob_btn2:"➕ First Entry",
+    p_daily:"Daily", p_weekly:"Weekly", p_monthly:"Monthly", p_yearly:"Yearly", p_fy:"FY Apr–Mar", p_custom:"Custom", p_all:"All",
+    k_sales_lbl:"Total Sales", k_np_lbl:"Est. Net Profit", k_cash_lbl:"Closing Cash", k_bank_lbl:"Closing Bank",
+    k_rec_lbl:"Customer Due", k_pay_lbl:"Total Payables", pnl_hdr:"Profit & Loss Snapshot", chart_hdr:"Monthly Sales vs Collections",
+    add_hdr:"Add New Entry", l_etype:"Entry Type", b_save:"Save & Sync to Sheet", b_cancel:"Cancel Edit", led_hdr:"Recent Ledger (Edit / Delete)",
+    st_rcn_lbl:"Closing RCN Stock", st_kern_lbl:"Closing Kernel Stock", st_grd_hdr:"16-Grade Kernel Stock & Valuation",
+    th_g:"Grade", th_p:"Prod", th_s:"Sold", th_c:"Stock", th_v:"Value (₹)", st_bat_hdr:"Processing Batches & Yield Alerts (15%–35%)",
+    d_rec_btn:"Customer Receivables", d_pay_btn:"Supplier & Proc Payables", d_par_btn:"Parties Directory", ag_hdr:"Aging Buckets", dues_list_hdr:"Open Invoices",
+    set_sync_hdr:"Google Sheets Real-Time Sync", l_url:"Google Apps Script Web App URL", l_pin:"Optional Security PIN", b_sync:"Test & Sync Now", b_retry:"Retry Offline Queue",
+    set_op_hdr:"Opening Balances (Synced with Summary)", l_orcn:"Opening RCN (kg)", l_orcnv:"Opening RCN Value (₹)", l_ocash:"Opening Cash (₹)", l_obank:"Opening Bank (₹)", l_ocdue:"Opening Cust. Due (₹)", l_osdue:"Opening Supp. Due (₹)",
+    b_save_op:"Save Opening Balances", set_bk_hdr:"Backup, Export & Upgrades", b_exp_json:"Backup JSON", b_exp_csv:"Export Sales CSV", b_imp_json:"Restore JSON Backup",
+    nl_dash:"Dashboard", nl_add:"Entry", nl_stock:"Stock", nl_dues:"Dues", nl_set:"Sync", calcLbl:"Calculated Total",
+    et:{kernel_sales:"Kernel Sale", raw_trade:"Raw Cashew Purchase / Sale", processing:"Processing Batch", grade_output:"Grade Output", expenses:"Daily Expense", cash_bank:"Credit Receipt / Payment", parties:"Add Party (Customer/Supplier)"},
+    f:{date:"Date", party:"Party", cust:"Customer", grade:"Grade", qty:"Qty (kg)", rate:"Rate (₹/kg)", mode:"Payment Mode", due:"Due Date (Credit only)", type:"Type", shift:"Shift / Batch", rcn_u:"RCN Used (kg)", k_out:"Kernel Out (kg)", p_cost:"Processing Cost (₹)", head:"Expense Head", det:"Details", amt:"Amount (₹)", ref:"Against Open Invoice (Optional)", notes:"Notes", bid:"Batch ID", phone:"Phone", place:"Place / Village", name:"Party Name"},
+    opt:{Purchase:"Purchase", "Raw Sale":"Raw Sale", Cash:"Cash", Bank:"Bank", Credit:"Credit", Customer:"Customer", Supplier:"Supplier", Both:"Both", "Customer Receipt":"Customer Receipt", "Supplier Payment":"Supplier Payment", "Other Receipt":"Other Receipt", "Other Payment":"Other Payment", Wages:"Wages", Electricity:"Electricity", Transport:"Transport", Packing:"Packing", Maintenance:"Maintenance", Rent:"Rent", Office:"Office", Other:"Other"},
+    st:{paid:"Paid", overdue:"Overdue", pending:"Pending", ok:"OK", check:"Check Yield", call:"Call", wa:"WhatsApp", collect:"Collect", pay:"Pay", edit:"Edit", del:"Delete"},
+    msg:{saved_cloud:"Saved & verified in Google Sheet ✅", saved_off:"Saved offline — queued for auto-sync", fill_req:"Please fill all required fields with valid numbers"}
+  },
+  te: {
+    t_title:"జయ పరమేశ్వర ట్రేడర్స్", t_sub:"నిల్వ & ఆర్థిక నిర్వహణ", langBtn:"English",
+    ob_hdr:"స్వాగతం — మీ వ్యాపార ఖాతా ప్రారంభించండి", ob_txt:"ఇంకా లావాదేవీలు లేవు. Sync లో గూగుల్ షీట్ కనెక్ట్ చేసి, ప్రారంభ నిల్వలు & పార్టీలను చేర్చండి.", ob_btn1:"⚙️ షీట్ కనెక్ట్", ob_btn2:"➕ మొదటి ఎంట్రీ",
+    p_daily:"రోజువారీ", p_weekly:"వారం", p_monthly:"నెలవారీ", p_yearly:"సంవత్సరం", p_fy:"ఆర్థిక సంవత్సరం", p_custom:"తేదీ ఎంపిక", p_all:"అన్నీ",
+    k_sales_lbl:"మొత్తం అమ్మకాలు", k_np_lbl:"అంచనా నికర లాభం", k_cash_lbl:"నగదు నిల్వ", k_bank_lbl:"బ్యాంకు నిల్వ",
+    k_rec_lbl:"కస్టమర్ బాకీలు", k_pay_lbl:"మనం ఇవ్వాల్సినవి", pnl_hdr:"లాభ-నష్టాల వివరాలు", chart_hdr:"నెలవారీ అమ్మకాలు vs వసూళ్లు",
+    add_hdr:"కొత్త ఎంట్రీ నమోదు", l_etype:"నమోదు రకం", b_save:"సేవ్ & షీట్‌కు సింక్ చేయండి", b_cancel:"రద్దు చేయండి", led_hdr:"తాజా లావాదేవీలు (మార్చు / తొలగించు)",
+    st_rcn_lbl:"ముడి జీడి నిల్వ", st_kern_lbl:"పప్పు నిల్వ", st_grd_hdr:"16 గ్రేడ్ల పప్పు నిల్వ & విలువ",
+    th_g:"గ్రేడ్", th_p:"ఉత్పత్తి", th_s:"అమ్మకం", th_c:"నిల్వ", th_v:"విలువ (₹)", st_bat_hdr:"ప్రాసెసింగ్ బ్యాచ్‌లు & దిగుబడి (15%–35%)",
+    d_rec_btn:"రావాల్సిన బాకీలు", d_pay_btn:"ఇవ్వాల్సిన బాకీలు", d_par_btn:"పార్టీల జాబితా", ag_hdr:"బాకీల వయస్సు", dues_list_hdr:"పెండింగ్ బిల్లులు",
+    set_sync_hdr:"గూగుల్ షీట్స్ రియల్-టైమ్ సింక్", l_url:"Google Apps Script Web App URL", l_pin:"సెక్యూరిటీ PIN (ఐచ్ఛికం)", b_sync:"సింక్ చేయండి", b_retry:"ఆఫ్‌లైన్ క్యూ పంపు",
+    set_op_hdr:"ప్రారంభ నిల్వలు", l_orcn:"ప్రారంభ ముడి జీడి (కిలో)", l_orcnv:"ప్రారంభ ముడి జీడి విలువ (₹)", l_ocash:"ప్రారంభ నగదు (₹)", l_obank:"ప్రారంభ బ్యాంకు (₹)", l_ocdue:"ప్రారంభ కస్టమర్ బాకీ (₹)", l_osdue:"ప్రారంభ సరఫరాదారు బాకీ (₹)",
+    b_save_op:"ప్రారంభ నిల్వలు సేవ్ చేయండి", set_bk_hdr:"బ్యాకప్ & ఎగుమతి", b_exp_json:"JSON బ్యాకప్", b_exp_csv:"CSV ఎగుమతి", b_imp_json:"JSON రిస్టోర్",
+    nl_dash:"సారాంశం", nl_add:"ఎంట్రీ", nl_stock:"నిల్వ", nl_dues:"బాకీలు", nl_set:"సింక్", calcLbl:"మొత్తం విలువ",
+    et:{kernel_sales:"పప్పు అమ్మకం", raw_trade:"ముడి జీడి కొనుగోలు / అమ్మకం", processing:"ప్రాసెసింగ్ బ్యాచ్", grade_output:"గ్రేడ్ వారీ ఉత్పత్తి", expenses:"రోజువారీ ఖర్చు", cash_bank:"అరువు వసూలు / చెల్లింపు", parties:"కొత్త పార్టీ చేర్చు"},
+    f:{date:"తేదీ", party:"పార్టీ", cust:"కస్టమర్", grade:"గ్రేడ్", qty:"బరువు (కిలో)", rate:"రేటు (₹/కిలో)", mode:"చెల్లింపు విధానం", due:"గడువు తేదీ (అరువుకు)", type:"రకం", shift:"షిఫ్ట్ / బ్యాచ్", rcn_u:"వాడిన ముడి జీడి (కిలో)", k_out:"పప్పు దిగుబడి (కిలో)", p_cost:"ప్రాసెసింగ్ ఖర్చు (₹)", head:"ఖర్చు రకం", det:"వివరాలు", amt:"మొత్తం (₹)", ref:"ఏ బిల్లుకు (ఐచ్ఛికం)", notes:"గమనికలు", bid:"బ్యాచ్ ID", phone:"ఫోన్", place:"ఊరు", name:"పార్టీ పేరు"},
+    opt:{Purchase:"కొనుగోలు (Purchase)", "Raw Sale":"ముడి అమ్మకం (Raw Sale)", Cash:"నగదు (Cash)", Bank:"బ్యాంకు (Bank)", Credit:"అరువు (Credit)", Customer:"కస్టమర్", Supplier:"సరఫరాదారు", Both:"ఇద్దరూ", "Customer Receipt":"కస్టమర్ వసూలు", "Supplier Payment":"సరఫరాదారు చెల్లింపు", "Other Receipt":"ఇతర రాబడి", "Other Payment":"ఇతర చెల్లింపు", Wages:"కూలీ", Electricity:"కరెంటు", Transport:"రవాణా", Packing:"ప్యాకింగ్", Maintenance:"మరమ్మత్తు", Rent:"అద్దె", Office:"ఆఫీసు", Other:"ఇతరం"},
+    st:{paid:"చెల్లించారు", overdue:"గడువు దాటింది", pending:"పెండింగ్", ok:"సరి", check:"దిగుబడి చూడండి", call:"కాల్", wa:"వాట్సాప్", collect:"వసూలు", pay:"చెల్లించు", edit:"మార్చు", del:"తొలగించు"},
+    msg:{saved_cloud:"గూగుల్ షీట్‌లో సేవ్ అయ్యింది ✅", saved_off:"ఆఫ్‌లైన్‌లో సేవ్ అయ్యింది (నెట్ వచ్చాక సింక్ అవుతుంది)", fill_req:"దయచేసి అన్ని వివరాలను సరిగ్గా నమోదు చేయండి"}
+  }
+};
+
+// ZERO PRELOADED DATA — Clean Production State
+const EMPTY_OPENINGS = { open_rcn_kg:0, open_rcn_val:0, open_cash:0, open_bank:0, open_cust_due:0, open_supp_due:0 };
+const EMPTY_DB = { parties:[], raw_trade:[], processing:[], grade_output:[], kernel_sales:[], expenses:[], cash_bank:[] };
+
+let lang = localStorage.getItem('cv5_lang') || 'en';
+let period = 'all';
+let duesMode = 'rec';
+let editing = null;
+let openings = JSON.parse(localStorage.getItem('cv5_openings') || JSON.stringify(EMPTY_OPENINGS));
+let db = JSON.parse(localStorage.getItem('cv5_db') || JSON.stringify(EMPTY_DB));
+let queue = JSON.parse(localStorage.getItem('cv5_queue') || '[]');
+let apiUrl = localStorage.getItem('cv5_api_url') || '';
+let appPin = localStorage.getItem('cv5_app_pin') || '';
+
+const $ = id => document.getElementById(id);
+const fmtINR = n => '₹' + Math.round(Number(n||0)).toLocaleString('en-IN');
+const fmtKg = n => Number(n||0).toLocaleString('en-IN', {maximumFractionDigits:1}) + ' kg';
+const todayStr = () => new Date().toISOString().slice(0,10);
+const optLbl = v => (I18N[lang].opt && I18N[lang].opt[v]) ? I18N[lang].opt[v] : v;
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2800);
+}
+function saveLocal() {
+  localStorage.setItem('cv5_db', JSON.stringify(db));
+  localStorage.setItem('cv5_queue', JSON.stringify(queue));
+  localStorage.setItem('cv5_openings', JSON.stringify(openings));
+  updateQueueUI();
+}
+function updateQueueUI() {
+  const qb = $('queueBadge'), dot = $('syncDot');
+  if (queue.length > 0) {
+    qb.textContent = queue.length + ' queued';
+    qb.classList.remove('hidden');
+    dot.className = 'sync-dot off';
+  } else {
+    qb.classList.add('hidden');
+    dot.className = apiUrl ? 'sync-dot' : 'sync-dot off';
+  }
+}
+
+function applyLang() {
+  const t = I18N[lang];
+  Object.keys(t).forEach(k => {
+    if (typeof t[k] === 'string') {
+      const el = $(k);
+      if (el) el.textContent = t[k];
+    }
+  });
+  $('langBtn').textContent = t.langBtn;
+  const sel = $('entryType');
+  const prev = sel.value || 'kernel_sales';
+  sel.innerHTML = Object.keys(t.et).map(k => `<option value="${k}">${t.et[k]}</option>`).join('');
+  sel.value = prev;
+  renderAll();
+}
+function toggleLang() {
+  lang = lang === 'en' ? 'te' : 'en';
+  localStorage.setItem('cv5_lang', lang);
+  applyLang();
+}
+function showTab(name, btn) {
+  ['dash','add','stock','dues','set'].forEach(t => $('tab-'+t).classList.toggle('hidden', t!==name));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAll();
+}
+function setPeriod(p, btn) {
+  period = p;
+  document.querySelectorAll('#periodPills .pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  $('customRangeBox').classList.toggle('hidden', p !== 'custom');
+  renderDash();
+}
+function inPeriod(dateStr) {
+  if (!dateStr || period === 'all') return true;
+  const d = new Date(dateStr + 'T00:00:00');
+  const now = new Date();
+  if (period === 'daily') return dateStr === todayStr();
+  if (period === 'weekly') return (now - d) / 86400000 <= 7 && d <= now;
+  if (period === 'monthly') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  if (period === 'yearly') return d.getFullYear() === now.getFullYear();
+  if (period === 'fy') {
+    const fyStartYr = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+    return d >= new Date(fyStartYr, 3, 1) && d <= new Date(fyStartYr + 1, 2, 31);
+  }
+  if (period === 'custom') {
+    const cs = $('c_start').value, ce = $('c_end').value;
+    if (cs && dateStr < cs) return false;
+    if (ce && dateStr > ce) return false;
+    return true;
+  }
+  return true;
+}
+
+function getInvoiceSettled(id) {
+  return db.cash_bank.filter(c => c.ref_id === id).reduce((s, c) => s + Number(c.amount||0), 0);
+}
+function getOpenInvoices() {
+  const list = [];
+  const now = new Date();
+  db.kernel_sales.forEach(r => {
+    const amt = Number(r.amount || r.qty*r.rate || 0);
+    const rec = r.mode !== 'Credit' ? amt : getInvoiceSettled(r.id);
+    const bal = Math.max(0, amt - rec);
+    if (bal > 0.01) {
+      const days = r.due_date ? Math.floor((now - new Date(r.due_date+'T00:00:00'))/86400000) : 0;
+      list.push({ id:r.id, kind:'rec', source:'Kernel', party:r.customer, date:r.date, due_date:r.due_date, billed:amt, settled:rec, balance:bal, days });
+    }
+  });
+  db.raw_trade.forEach(r => {
+    const amt = Number(r.amount || r.qty*r.rate || 0);
+    const rec = r.mode !== 'Credit' ? amt : getInvoiceSettled(r.id);
+    const bal = Math.max(0, amt - rec);
+    if (bal > 0.01) {
+      const days = r.due_date ? Math.floor((now - new Date(r.due_date+'T00:00:00'))/86400000) : 0;
+      list.push({ id:r.id, kind: r.type==='Purchase'?'pay':'rec', source:r.type, party:r.party, date:r.date, due_date:r.due_date, billed:amt, settled:rec, balance:bal, days });
+    }
+  });
+  db.processing.filter(p => p.mode === 'Credit').forEach(p => {
+    const amt = Number(p.proc_cost||0);
+    const settled = getInvoiceSettled(p.id);
+    const bal = Math.max(0, amt - settled);
+    if (bal > 0.01) list.push({ id:p.id, kind:'pay', source:'Processing', party:p.shift, date:p.date, due_date:p.date, billed:amt, settled, balance:bal, days:Math.floor((now - new Date(p.date+'T00:00:00'))/86400000) });
+  });
+  db.expenses.filter(e => e.mode === 'Credit').forEach(e => {
+    const amt = Number(e.amount||0);
+    const settled = getInvoiceSettled(e.id);
+    const bal = Math.max(0, amt - settled);
+    if (bal > 0.01) list.push({ id:e.id, kind:'pay', source:e.head, party:e.details||e.head, date:e.date, due_date:e.due_date||e.date, billed:amt, settled, balance:bal, days:Math.floor((now - new Date((e.due_date||e.date)+'T00:00:00'))/86400000) });
+  });
+  return list;
+}
+
+function calcCoreMetrics() {
+  const buyAll = db.raw_trade.filter(r => r.type === 'Purchase');
+  const rcnBuyKg = buyAll.reduce((s,r)=>s+Number(r.qty||0), 0);
+  const rcnBuyVal = buyAll.reduce((s,r)=>s+Number(r.amount||r.qty*r.rate||0), 0);
+  const rcnSoldAllKg = db.raw_trade.filter(r=>r.type==='Raw Sale').reduce((s,r)=>s+Number(r.qty||0), 0);
+  const rcnProcAllKg = db.processing.reduce((s,r)=>s+Number(r.rcn_used||0), 0);
+  const kernOutAllKg = db.processing.reduce((s,r)=>s+Number(r.kernel_out||0), 0);
+  const procCostAll = db.processing.reduce((s,r)=>s+Number(r.proc_cost||0), 0);
+  const wavgRcn = (Number(openings.open_rcn_kg||0) + rcnBuyKg) > 0 ? (Number(openings.open_rcn_val||0) + rcnBuyVal) / (Number(openings.open_rcn_kg||0) + rcnBuyKg) : 0;
+  const wavgKern = kernOutAllKg > 0 ? ((rcnProcAllKg * wavgRcn) + procCostAll) / kernOutAllKg : 0;
+  const closingRcnKg = Number(openings.open_rcn_kg||0) + rcnBuyKg - rcnSoldAllKg - rcnProcAllKg;
+
+  const calcMode = (m) => {
+    const base = m === 'Cash' ? Number(openings.open_cash||0) : Number(openings.open_bank||0);
+    const inRaw = db.raw_trade.filter(r=>r.type==='Raw Sale' && r.mode===m).reduce((s,r)=>s+Number(r.amount||r.qty*r.rate||0),0);
+    const inKern = db.kernel_sales.filter(r=>r.mode===m).reduce((s,r)=>s+Number(r.amount||r.qty*r.rate||0),0);
+    const inCB = db.cash_bank.filter(r=>(r.type==='Customer Receipt'||r.type==='Other Receipt') && r.mode===m).reduce((s,r)=>s+Number(r.amount||0),0);
+    const outRaw = db.raw_trade.filter(r=>r.type==='Purchase' && r.mode===m).reduce((s,r)=>s+Number(r.amount||r.qty*r.rate||0),0);
+    const outProc = db.processing.filter(r=>r.mode===m).reduce((s,r)=>s+Number(r.proc_cost||0),0);
+    const outExp = db.expenses.filter(r=>r.mode===m).reduce((s,r)=>s+Number(r.amount||0),0);
+    const outCB = db.cash_bank.filter(r=>(r.type==='Supplier Payment'||r.type==='Other Payment') && r.mode===m).reduce((s,r)=>s+Number(r.amount||0),0);
+    return base + inRaw + inKern + inCB - outRaw - outProc - outExp - outCB;
+  };
+  return { wavgRcn, wavgKern, closingRcnKg, rcnProcAllKg, kernOutAllKg, closingCash: calcMode('Cash'), closingBank: calcMode('Bank') };
+}
+
+function renderDash() {
+  const totalTxns = db.raw_trade.length + db.kernel_sales.length + db.processing.length + db.expenses.length + db.cash_bank.length;
+  $('emptyOnboard').classList.toggle('hidden', totalTxns > 0);
+
+  const m = calcCoreMetrics();
+  const rawS = db.raw_trade.filter(r=>r.type==='Raw Sale' && inPeriod(r.date));
+  const kernS = db.kernel_sales.filter(r=>inPeriod(r.date));
+  const rawSalesVal = rawS.reduce((s,r)=>s+Number(r.amount||r.qty*r.rate||0), 0);
+  const kernSalesVal = kernS.reduce((s,r)=>s+Number(r.amount||r.qty*r.rate||0), 0);
+  const totalSales = rawSalesVal + kernSalesVal;
+  const rawCogs = rawS.reduce((s,r)=>s+Number(r.qty||0)*m.wavgRcn, 0);
+  const kernCogs = kernS.reduce((s,r)=>s+Number(r.qty||0)*m.wavgKern, 0);
+  const totalCogs = rawCogs + kernCogs;
+  const grossProfit = totalSales - totalCogs;
+  const gmPct = totalSales > 0 ? (grossProfit / totalSales * 100) : 0;
+  const expVal = db.expenses.filter(e=>inPeriod(e.date)).reduce((s,e)=>s+Number(e.amount||0), 0);
+  const netProfit = grossProfit - expVal;
+  const nmPct = totalSales > 0 ? (netProfit / totalSales * 100) : 0;
+
+  const openInv = getOpenInvoices();
+  const recTot = Number(openings.open_cust_due||0) + openInv.filter(x=>x.kind==='rec').reduce((s,x)=>s+x.balance, 0);
+  const ovdTot = openInv.filter(x=>x.kind==='rec' && x.days>0).reduce((s,x)=>s+x.balance, 0);
+  const payTot = Number(openings.open_supp_due||0) + openInv.filter(x=>x.kind==='pay').reduce((s,x)=>s+x.balance, 0);
+
+  $('k_sales').textContent = fmtINR(totalSales);
+  $('k_sales_sub').textContent = `Kernel ${fmtINR(kernSalesVal)} • Raw ${fmtINR(rawSalesVal)}`;
+  $('k_np').textContent = fmtINR(netProfit);
+  $('k_np_sub').textContent = `${nmPct.toFixed(1)}% Net Margin`;
+  $('k_cash').textContent = fmtINR(m.closingCash);
+  $('k_cash_sub').textContent = `Liquid: ${fmtINR(m.closingCash + m.closingBank)}`;
+  $('k_bank').textContent = fmtINR(m.closingBank);
+  $('k_bank_sub').textContent = `RCN: ${fmtKg(m.closingRcnKg)}`;
+  $('k_rec').textContent = fmtINR(recTot);
+  $('k_rec_sub').textContent = ovdTot > 0 ? `🔴 ${fmtINR(ovdTot)} Overdue` : '✅ None Overdue';
+  $('k_pay').textContent = fmtINR(payTot);
+  $('k_pay_sub').textContent = `${openInv.filter(x=>x.kind==='pay').length} open bills`;
+  $('pnl_gm_badge').textContent = `${gmPct.toFixed(1)}% GM`;
+
+  const maxPnl = Math.max(totalSales, totalCogs, expVal, Math.abs(netProfit), 1);
+  const bars = [
+    { lbl: lang==='te'?'మొత్తం అమ్మకాలు':'Total Sales', val: totalSales, col:'#0f766e' },
+    { lbl: lang==='te'?'అమ్మిన సరుకు ఖర్చు (COGS)':'Est. COGS', val: totalCogs, col:'#64748b' },
+    { lbl: lang==='te'?'స్థూల లాభం':'Gross Profit', val: grossProfit, col:'#0d9488' },
+    { lbl: lang==='te'?'ఇతర ఖర్చులు':'Other Expenses', val: expVal, col:'#d97706' },
+    { lbl: lang==='te'?'అంచనా నికర లాభం':'Est. Net Profit', val: netProfit, col: netProfit>=0?'#15803d':'#dc2626' }
+  ];
+  $('pnlBars').innerHTML = bars.map(b => `
+    <div class="bar-wrap">
+      <div class="bar-lbl"><span>${b.lbl}</span><span>${fmtINR(b.val)}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${b.val!==0?Math.min(100,Math.max(3,Math.abs(b.val)/maxPnl*100)):0}%;background:${b.col}"></div></div>
+    </div>`).join('');
+
+  const months = {};
+  const addM = (dt, k, v) => { if(!dt) return; const ym = dt.slice(0,7); if(!months[ym]) months[ym]={s:0,c:0}; months[ym][k]+=Number(v||0); };
+  db.kernel_sales.forEach(r => { addM(r.date,'s',r.amount||r.qty*r.rate); if(r.mode!=='Credit') addM(r.date,'c',r.amount||r.qty*r.rate); });
+  db.raw_trade.filter(r=>r.type==='Raw Sale').forEach(r => { addM(r.date,'s',r.amount||r.qty*r.rate); if(r.mode!=='Credit') addM(r.date,'c',r.amount||r.qty*r.rate); });
+  db.cash_bank.filter(r=>r.type==='Customer Receipt').forEach(r => addM(r.date,'c',r.amount));
+  const mKeys = Object.keys(months).sort().slice(-6);
+  const maxM = Math.max(...mKeys.map(k => Math.max(months[k].s, months[k].c)), 1);
+  $('monthlyChart').innerHTML = mKeys.length ? mKeys.map(k => `
+    <div class="bar-wrap">
+      <div class="bar-lbl"><span>${k}</span><span>Sales ${fmtINR(months[k].s)} • Coll ${fmtINR(months[k].c)}</span></div>
+      <div class="bar-track" style="margin-bottom:3px;"><div class="bar-fill" style="width:${months[k].s/maxM*100}%;background:#0f766e"></div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${months[k].c/maxM*100}%;background:#16a34a"></div></div>
+    </div>`).join('') : '<div style="color:var(--muted);font-size:12px;">No monthly sales recorded yet.</div>';
+}
+
+function renderStock() {
+  const m = calcCoreMetrics();
+  const yPct = m.rcnProcAllKg > 0 ? (m.kernOutAllKg / m.rcnProcAllKg * 100) : 0;
+  $('st_rcn_kg').textContent = fmtKg(m.closingRcnKg);
+  $('st_rcn_val').textContent = `${fmtINR(m.closingRcnKg * m.wavgRcn)} (${fmtINR(m.wavgRcn)}/kg)`;
+  $('st_yield_badge').textContent = `Yield ${yPct.toFixed(1)}%`;
+  $('st_yield_badge').className = 'badge ' + (yPct===0 || (yPct>=15 && yPct<=35) ? 'b-green' : 'b-red');
+
+  let totKernClose = 0, totKernVal = 0;
+  const rowsHtml = GRADES.map(g => {
+    const prod = db.grade_output.filter(r=>r.grade===g).reduce((s,r)=>s+Number(r.qty||0), 0);
+    const sold = db.kernel_sales.filter(r=>r.grade===g).reduce((s,r)=>s+Number(r.qty||0), 0);
+    const cls = prod - sold;
+    const val = Math.max(0, cls * m.wavgKern);
+    totKernClose += cls; totKernVal += val;
+    if (prod === 0 && sold === 0) return '';
+    const badge = cls < 0 ? 'b-red' : (cls < 25 ? 'b-amber' : 'b-green');
+    return `<tr><td><b>${g}</b></td><td class="num">${prod}</td><td class="num">${sold}</td><td class="num"><span class="badge ${badge}">${cls}</span></td><td class="num">${fmtINR(val)}</td></tr>`;
+  }).join('');
+  $('st_kern_kg').textContent = fmtKg(totKernClose);
+  $('st_kern_val').textContent = `${fmtINR(totKernVal)} (${fmtINR(m.wavgKern)}/kg)`;
+  $('gradeTableBody').innerHTML = rowsHtml || '<tr><td colspan="5" style="text-align:center;color:var(--muted);">No grade production recorded yet.</td></tr>';
+
+  const t = I18N[lang].st;
+  $('batchList').innerHTML = db.processing.slice().reverse().map(b => {
+    const yp = b.rcn_used > 0 ? (b.kernel_out / b.rcn_used * 100) : 0;
+    const ok = yp >= 15 && yp <= 35;
+    return `<div class="row-item">
+      <div><b>${b.id}</b> • ${b.date} (${b.shift})<div style="font-size:11px;color:var(--muted);">RCN ${b.rcn_used} kg → Kernel ${b.kernel_out} kg • Cost ${fmtINR(b.proc_cost)} (${optLbl(b.mode)})</div></div>
+      <span class="badge ${ok?'b-green':'b-red'}">${yp.toFixed(1)}% ${ok?t.ok:t.check}</span>
+    </div>`;
+  }).join('') || '<div style="color:var(--muted);font-size:12px;">No processing batches yet.</div>';
+}
+
+function setDuesMode(mode, btn) {
+  duesMode = mode;
+  document.querySelectorAll('#tab-dues .pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDues();
+}
+
+function renderDues() {
+  const t = I18N[lang].st;
+  if (duesMode === 'parties') {
+    $('agingCard').classList.add('hidden');
+    $('dues_list_hdr').textContent = I18N[lang].d_par_btn;
+    const open = getOpenInvoices();
+    $('duesList').innerHTML = db.parties.length ? db.parties.map(p => {
+      const rec = open.filter(x=>x.kind==='rec' && x.party===p.name).reduce((s,x)=>s+x.balance,0);
+      const pay = open.filter(x=>x.kind==='pay' && x.party===p.name).reduce((s,x)=>s+x.balance,0);
+      const ph = (p.phone||'').replace(/\D/g,'');
+      return `<div class="row-item" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;">
+          <div><b>${p.name}</b> <span class="badge b-blue">${optLbl(p.type)}</span>
+            <div style="font-size:11px;color:var(--muted);">${p.place||'—'} • ${p.phone||'No phone'}</div>
+          </div>
+          <div style="text-align:right;font-size:12px;">
+            ${rec>0?`<div style="color:var(--amber);font-weight:700;">Due: ${fmtINR(rec)}</div>`:''}
+            ${pay>0?`<div style="color:var(--red);font-weight:700;">Pay: ${fmtINR(pay)}</div>`:''}
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          ${ph?`<a href="tel:${ph}" class="btn-sm btn-out" style="text-decoration:none;">📞 ${t.call}</a>`:''}
+          <button class="btn-sm btn-out" onclick="editRow('parties','${p.id.replace(/'/g,"\\'")}')">${t.edit}</button>
+          <button class="btn-sm btn-red" onclick="deleteRow('parties','${p.id.replace(/'/g,"\\'")}')">${t.del}</button>
+        </div>
+      </div>`;
+    }).join('') : '<div style="color:var(--muted);font-size:13px;">No parties added yet. Go to Entry → Add Party.</div>';
+    return;
+  }
+
+  $('agingCard').classList.remove('hidden');
+  $('dues_list_hdr').textContent = I18N[lang].dues_list_hdr;
+  const list = getOpenInvoices().filter(x => x.kind === duesMode).sort((a,b) => b.days - a.days);
+  const tot = list.reduce((s,x)=>s+x.balance, 0);
+  $('ag_tot_badge').textContent = fmtINR(tot);
+
+  const buckets = [
+    { lbl: lang==='te'?'గడువు లోపల':'Current (Not Due)', val: list.filter(x=>x.days<=0).reduce((s,x)=>s+x.balance,0), col:'#15803d' },
+    { lbl: '1–30d', val: list.filter(x=>x.days>=1&&x.days<=30).reduce((s,x)=>s+x.balance,0), col:'#d97706' },
+    { lbl: '31–60d', val: list.filter(x=>x.days>=31&&x.days<=60).reduce((s,x)=>s+x.balance,0), col:'#ea580c' },
+    { lbl: '61–90d', val: list.filter(x=>x.days>=61&&x.days<=90).reduce((s,x)=>s+x.balance,0), col:'#dc2626' },
+    { lbl: '90+d', val: list.filter(x=>x.days>90).reduce((s,x)=>s+x.balance,0), col:'#991b1b' }
+  ];
+  const maxB = Math.max(...buckets.map(b=>b.val), 1);
+  $('agingBars').innerHTML = buckets.map(b => `
+    <div class="bar-wrap">
+      <div class="bar-lbl"><span>${b.lbl}</span><span>${fmtINR(b.val)}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${b.val>0?Math.max(4,b.val/maxB*100):0}%;background:${b.col}"></div></div>
+    </div>`).join('');
+
+  $('duesList').innerHTML = list.length ? list.map(x => {
+    const pObj = db.parties.find(p => p.name === x.party);
+    const phone = pObj ? (pObj.phone||'').replace(/\D/g,'') : '';
+    const waText = encodeURIComponent(lang==='te'
+      ? `నమస్కారం ${x.party}, బిల్లు ${x.id} కు ₹${Math.round(x.balance)} బాకీ ఉంది (గడువు తేదీ: ${x.due_date}). దయచేసి చెల్లించగలరు — జయ పరమేశ్వర ట్రేడర్స్.`
+      : `Hello ${x.party}, gentle reminder for Invoice ${x.id} balance ₹${Math.round(x.balance)} (Due: ${x.due_date}). Thank you — Jaya Parameswar Traders.`);
+    return `<div class="row-item" style="flex-direction:column;align-items:stretch;">
+      <div style="display:flex;justify-content:space-between;">
+        <div><b>${x.party}</b> <span class="badge ${x.days>0?'b-red':'b-amber'}">${x.days>0?x.days+'d '+t.overdue:t.pending}</span>
+          <div style="font-size:11px;color:var(--muted);">${x.id} • ${x.source} • Due: ${x.due_date||'—'}</div>
+        </div>
+        <div style="text-align:right;"><b style="font-size:15px;color:var(--red);">${fmtINR(x.balance)}</b><div style="font-size:11px;color:var(--muted);">of ${fmtINR(x.billed)}</div></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        ${phone ? `<a href="tel:${phone}" class="btn-sm btn-out" style="text-decoration:none;">📞 ${t.call}</a>
+        <a href="https://wa.me/91${phone}?text=${waText}" target="_blank" class="btn-sm btn-green" style="text-decoration:none;">💬 ${t.wa}</a>` : ''}
+        <button class="btn-sm btn-blue" onclick="quickSettle('${x.id}','${x.party.replace(/'/g,"\\'")}',${x.balance},'${x.kind}')">💰 ${x.kind==='rec'?t.collect:t.pay}</button>
+      </div>
+    </div>`;
+  }).join('') : '<div style="color:var(--muted);font-size:13px;">✅ No open dues in this category.</div>';
+}
+
+function quickSettle(invId, party, bal, kind) {
+  showTab('add', $('n_add'));
+  $('entryType').value = 'cash_bank';
+  renderForm();
+  $('f_type').value = kind === 'rec' ? 'Customer Receipt' : 'Supplier Payment';
+  $('f_party').value = party;
+  $('f_amt').value = Math.round(bal);
+  $('f_ref').value = invId;
+}
+
+function partyOptions(selected='') {
+  const names = db.parties.map(p => p.name);
+  if (selected && !names.includes(selected)) names.unshift(selected);
+  return '<option value="">-- Select Party --</option>' + names.map(n => `<option value="${n}" ${n===selected?'selected':''}>${n}</option>`).join('');
+}
+function makeOpts(sel, arr) {
+  return arr.map(v => `<option value="${v}" ${sel===v?'selected':''}>${optLbl(v)}</option>`).join('');
+}
+
+function renderForm(prefill=null) {
+  const t = $('entryType').value;
+  const f = I18N[lang].f;
+  const dt = (prefill && prefill.date) || todayStr();
+  const df = $('dynamicForm');
+  const gOpts = GRADES.map(g => `<option value="${g}" ${prefill&&prefill.grade===g?'selected':''}>${g}</option>`).join('');
+
+  $('calcPreview').classList.add('hidden');
+  if (t === 'kernel_sales') {
+    df.innerHTML = `<label>${f.date}</label><input id="f_date" type="date" value="${dt}">
+      <label>${f.cust}</label><select id="f_party">${partyOptions(prefill?prefill.customer:'')}</select>
+      <label>${f.grade}</label><select id="f_grade">${gOpts}</select>
+      <div class="grid2"><div><label>${f.qty}</label><input id="f_qty" type="number" step="0.1" value="${prefill?prefill.qty:''}" oninput="updateCalc()"></div>
+      <div><label>${f.rate}</label><input id="f_rate" type="number" step="0.1" value="${prefill?prefill.rate:''}" oninput="updateCalc()"></div></div>
+      <div class="grid2"><div><label>${f.mode}</label><select id="f_mode">${makeOpts(prefill?prefill.mode:'Cash',["Cash","Bank","Credit"])}</select></div>
+      <div><label>${f.due}</label><input id="f_due" type="date" value="${prefill?prefill.due_date||'':''}"></div></div>`;
+    updateCalc();
+  } else if (t === 'raw_trade') {
+    df.innerHTML = `<div class="grid2"><div><label>${f.date}</label><input id="f_date" type="date" value="${dt}"></div>
+      <div><label>${f.type}</label><select id="f_type">${makeOpts(prefill?prefill.type:'Purchase',["Purchase","Raw Sale"])}</select></div></div>
+      <label>${f.party}</label><select id="f_party">${partyOptions(prefill?prefill.party:'')}</select>
+      <div class="grid2"><div><label>${f.qty}</label><input id="f_qty" type="number" step="0.1" value="${prefill?prefill.qty:''}" oninput="updateCalc()"></div>
+      <div><label>${f.rate}</label><input id="f_rate" type="number" step="0.1" value="${prefill?prefill.rate:''}" oninput="updateCalc()"></div></div>
+      <div class="grid2"><div><label>${f.mode}</label><select id="f_mode">${makeOpts(prefill?prefill.mode:'Bank',["Cash","Bank","Credit"])}</select></div>
+      <div><label>${f.due}</label><input id="f_due" type="date" value="${prefill?prefill.due_date||'':''}"></div></div>`;
+    updateCalc();
+  } else if (t === 'processing') {
+    df.innerHTML = `<div class="grid2"><div><label>${f.date}</label><input id="f_date" type="date" value="${dt}"></div>
+      <div><label>${f.shift}</label><input id="f_shift" value="${prefill?prefill.shift:'Shift A'}"></div></div>
+      <div class="grid2"><div><label>${f.rcn_u}</label><input id="f_qty" type="number" step="0.1" value="${prefill?prefill.rcn_used:''}" oninput="updateYieldCalc()"></div>
+      <div><label>${f.k_out}</label><input id="f_out" type="number" step="0.1" value="${prefill?prefill.kernel_out:''}" oninput="updateYieldCalc()"></div></div>
+      <div class="grid2"><div><label>${f.p_cost}</label><input id="f_rate" type="number" value="${prefill?prefill.proc_cost:''}"></div>
+      <div><label>${f.mode}</label><select id="f_mode">${makeOpts(prefill?prefill.mode:'Credit',["Cash","Bank","Credit"])}</select></div></div>`;
+  } else if (t === 'grade_output') {
+    const bOpts = db.processing.slice().reverse().map(p => `<option value="${p.id}" ${prefill&&prefill.batch_id===p.id?'selected':''}>${p.id} (${p.date})</option>`).join('');
+    df.innerHTML = `<label>${f.bid}</label><select id="f_bid">${bOpts || '<option value="">-- Add Processing Batch First --</option>'}</select>
+      <div class="grid2"><div><label>${f.date}</label><input id="f_date" type="date" value="${dt}"></div>
+      <div><label>${f.grade}</label><select id="f_grade">${gOpts}</select></div></div>
+      <div class="grid2"><div><label>${f.qty}</label><input id="f_qty" type="number" step="0.1" value="${prefill?prefill.qty:''}"></div>
+      <div><label>${f.shift}</label><input id="f_shift" value="${prefill?prefill.shift:'Shift A'}"></div></div>
+      <label>${f.notes}</label><input id="f_rem" value="${prefill?prefill.remarks||'':''}">`;
+  } else if (t === 'expenses') {
+    df.innerHTML = `<div class="grid2"><div><label>${f.date}</label><input id="f_date" type="date" value="${dt}"></div>
+      <div><label>${f.head}</label><select id="f_head">${makeOpts(prefill?prefill.head:'Wages', EXP_HEADS)}</select></div></div>
+      <label>${f.det}</label><input id="f_det" value="${prefill?prefill.details||'':''}">
+      <div class="grid2"><div><label>${f.amt}</label><input id="f_amt" type="number" value="${prefill?prefill.amount:''}"></div>
+      <div><label>${f.mode}</label><select id="f_mode">${makeOpts(prefill?prefill.mode:'Cash',["Cash","Bank","Credit"])}</select></div></div>
+      <label>${f.due}</label><input id="f_due" type="date" value="${prefill?prefill.due_date||'':''}">`;
+  } else if (t === 'cash_bank') {
+    const openOpts = '<option value="">-- Optional --</option>' + getOpenInvoices().map(o => `<option value="${o.id}" ${prefill&&prefill.ref_id===o.id?'selected':''}>${o.id} • ${o.party} (${fmtINR(o.balance)})</option>`).join('');
+    df.innerHTML = `<div class="grid2"><div><label>${f.date}</label><input id="f_date" type="date" value="${dt}"></div>
+      <div><label>${f.type}</label><select id="f_type">${makeOpts(prefill?prefill.type:'Customer Receipt',["Customer Receipt","Supplier Payment","Other Receipt","Other Payment"])}</select></div></div>
+      <label>${f.ref}</label><select id="f_ref" onchange="onRefPick()">${openOpts}</select>
+      <label>${f.party}</label><select id="f_party">${partyOptions(prefill?prefill.party:'')}</select>
+      <div class="grid2"><div><label>${f.mode}</label><select id="f_mode">${makeOpts(prefill?prefill.mode:'Bank',["Bank","Cash"])}</select></div>
+      <div><label>${f.amt}</label><input id="f_amt" type="number" value="${prefill?prefill.amount:''}"></div></div>
+      <label>${f.notes}</label><input id="f_notes" value="${prefill?prefill.notes||'':''}">`;
+  } else {
+    df.innerHTML = `<label>${f.name}</label><input id="f_name" value="${prefill?prefill.name:''}">
+      <div class="grid2"><div><label>${f.type}</label><select id="f_type">${makeOpts(prefill?prefill.type:'Customer',["Customer","Supplier","Both"])}</select></div>
+      <div><label>${f.phone}</label><input id="f_phone" type="tel" value="${prefill?prefill.phone||'':''}"></div></div>
+      <label>${f.place}</label><input id="f_place" value="${prefill?prefill.place||'':''}">
+      <label>${f.notes}</label><input id="f_notes" value="${prefill?prefill.notes||'':''}">`;
+  }
+}
+
+function onRefPick() {
+  const id = $('f_ref').value;
+  const inv = getOpenInvoices().find(o => o.id === id);
+  if (inv) {
+    $('f_party').value = inv.party;
+    $('f_amt').value = Math.round(inv.balance);
+    $('f_type').value = inv.kind === 'rec' ? 'Customer Receipt' : 'Supplier Payment';
+  }
+}
+function updateCalc() {
+  const q = Number($('f_qty')?.value || 0);
+  const r = Number($('f_rate')?.value || 0);
+  $('calcPreview').classList.remove('hidden');
+  $('calcVal').textContent = fmtINR(q * r);
+}
+function updateYieldCalc() {
+  const u = Number($('f_qty')?.value || 0);
+  const o = Number($('f_out')?.value || 0);
+  if (u > 0) {
+    $('calcPreview').classList.remove('hidden');
+    $('calcVal').textContent = `Yield: ${(o/u*100).toFixed(1)}%`;
+  }
+}
+
+function genId(prefix) {
+  const ym = todayStr().slice(0,7).replace('-','');
+  return `${prefix}-${ym}-${Math.floor(100+Math.random()*900)}`;
+}
+
+async function postToCloud(payload) {
+  if (!apiUrl) return { ok: false, offline: true };
+  try {
+    const res = await fetch(apiUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ ...payload, pin: appPin })
+    });
+    return await res.json();
+  } catch (e) {
+    return { ok: false, error: String(e) };
+  }
+}
+
+async function submitEntry() {
+  const t = $('entryType').value;
+  const msg = I18N[lang].msg;
+  const prefixes = {kernel_sales:'KS',raw_trade:'RT',processing:'PR',grade_output:'GO',expenses:'EX',cash_bank:'CB',parties:'PT'};
+  const id = editing ? editing.id : genId(prefixes[t]);
+  let row = null;
+
+  if (t === 'kernel_sales') {
+    const dt = $('f_date').value, party = $('f_party').value, grd = $('f_grade').value;
+    const qty = Number($('f_qty').value), rate = Number($('f_rate').value), mode = $('f_mode').value, due = $('f_due').value;
+    if (!dt || !party || qty <= 0 || rate <= 0) return toast(msg.fill_req);
+    row = { id, date:dt, customer:party, grade:grd, qty, rate, amount:qty*rate, mode, due_date:mode==='Credit'?due:'' };
+  } else if (t === 'raw_trade') {
+    const dt = $('f_date').value, typ = $('f_type').value, party = $('f_party').value;
+    const qty = Number($('f_qty').value), rate = Number($('f_rate').value), mode = $('f_mode').value, due = $('f_due').value;
+    if (!dt || !party || qty <= 0 || rate <= 0) return toast(msg.fill_req);
+    row = { id, date:dt, party, type:typ, qty, rate, amount:qty*rate, mode, due_date:mode==='Credit'?due:'' };
+  } else if (t === 'processing') {
+    const dt = $('f_date').value, sh = $('f_shift').value.trim(), u = Number($('f_qty').value), o = Number($('f_out').value), c = Number($('f_rate').value), mode = $('f_mode').value;
+    if (!dt || u <= 0 || o <= 0 || c < 0) return toast(msg.fill_req);
+    row = { id, date:dt, shift:sh||'Shift A', rcn_used:u, kernel_out:o, proc_cost:c, mode };
+  } else if (t === 'grade_output') {
+    const bid = $('f_bid').value, dt = $('f_date').value, grd = $('f_grade').value, qty = Number($('f_qty').value), sh = $('f_shift').value.trim(), rem = $('f_rem').value.trim();
+    if (!bid || !dt || qty <= 0) return toast(msg.fill_req);
+    row = { id:`${bid}_${grd}_${dt}`, batch_id:bid, date:dt, grade:grd, qty, shift:sh, remarks:rem };
+  } else if (t === 'expenses') {
+    const dt = $('f_date').value, head = $('f_head').value, det = $('f_det').value.trim(), amt = Number($('f_amt').value), mode = $('f_mode').value, due = $('f_due').value;
+    if (!dt || amt <= 0) return toast(msg.fill_req);
+    row = { id, date:dt, head, details:det, amount:amt, mode, due_date:mode==='Credit'?due:'' };
+  } else if (t === 'cash_bank') {
+    const dt = $('f_date').value, typ = $('f_type').value, party = $('f_party').value, mode = $('f_mode').value, amt = Number($('f_amt').value), ref = $('f_ref').value, notes = $('f_notes').value.trim();
+    if (!dt || !party || amt <= 0) return toast(msg.fill_req);
+    row = { id, date:dt, party, type:typ, mode, amount:amt, ref_id:ref, notes };
+  } else {
+    const nm = $('f_name').value.trim();
+    if (!nm) return toast(msg.fill_req);
+    row = { id:nm, name:nm, type:$('f_type').value, phone:$('f_phone').value.trim(), place:$('f_place').value.trim(), notes:$('f_notes').value.trim() };
+  }
+
+  const action = editing ? 'update' : 'add';
+  if (editing) {
+    const idx = db[t].findIndex(x => x.id === editing.id);
+    if (idx >= 0) db[t][idx] = row; else db[t].push(row);
+  } else {
+    db[t].push(row);
+  }
+  cancelEdit(false);
+  saveLocal();
+  renderAll();
+
+  const payload = { action, table: t, row };
+  const res = await postToCloud(payload);
+  if (res.ok) {
+    $('syncStatus').textContent = msg.saved_cloud;
+    toast(msg.saved_cloud);
+  } else {
+    queue.push(payload);
+    saveLocal();
+    $('syncStatus').textContent = msg.saved_off;
+    toast(msg.saved_off);
+  }
+}
+
+function editRow(table, id) {
+  const item = db[table].find(x => x.id === id);
+  if (!item) return;
+  showTab('add', $('n_add'));
+  editing = { table, id };
+  $('entryType').value = table;
+  $('editBanner').classList.remove('hidden');
+  $('b_cancel').classList.remove('hidden');
+  renderForm(item);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function cancelEdit(rerender) {
+  editing = null;
+  $('editBanner').classList.add('hidden');
+  $('b_cancel').classList.add('hidden');
+  if (rerender) renderForm();
+}
+async function deleteRow(table, id) {
+  if (!confirm(`Delete ${id}?`)) return;
+  db[table] = db[table].filter(x => x.id !== id);
+  saveLocal(); renderAll();
+  const payload = { action: 'delete', table, id };
+  const res = await postToCloud(payload);
+  if (!res.ok) { queue.push(payload); saveLocal(); }
+  toast('Deleted ' + id);
+}
+
+function renderLedger() {
+  const q = ($('ledSearch')?.value || '').toLowerCase();
+  const all = [
+    ...db.kernel_sales.map(x=>({t:'kernel_sales',id:x.id,d:x.date,lbl:`KS • ${x.customer} (${x.grade}, ${x.qty}kg)`,val:fmtINR(x.amount||x.qty*x.rate),m:optLbl(x.mode)})),
+    ...db.raw_trade.map(x=>({t:'raw_trade',id:x.id,d:x.date,lbl:`${optLbl(x.type)} • ${x.party} (${x.qty}kg)`,val:fmtINR(x.amount||x.qty*x.rate),m:optLbl(x.mode)})),
+    ...db.processing.map(x=>({t:'processing',id:x.id,d:x.date,lbl:`PROC • ${x.shift} (${x.rcn_used}→${x.kernel_out}kg)`,val:fmtINR(x.proc_cost),m:optLbl(x.mode)})),
+    ...db.expenses.map(x=>({t:'expenses',id:x.id,d:x.date,lbl:`EXP • ${optLbl(x.head)} (${x.details})`,val:fmtINR(x.amount),m:optLbl(x.mode)})),
+    ...db.cash_bank.map(x=>({t:'cash_bank',id:x.id,d:x.date,lbl:`${optLbl(x.type)} • ${x.party} ${x.ref_id?'['+x.ref_id+']':''}`,val:fmtINR(x.amount),m:optLbl(x.mode)}))
+  ].filter(x => !q || (x.lbl + ' ' + x.id + ' ' + x.d).toLowerCase().includes(q))
+   .sort((a,b) => (b.d||'').localeCompare(a.d||'')).slice(0, 30);
+
+  const st = I18N[lang].st;
+  $('ledgerList').innerHTML = all.map(x => `
+    <div class="row-item">
+      <div style="flex:1;"><b>${x.lbl}</b><div style="font-size:11px;color:var(--muted);">${x.d} • ${x.id} • ${x.m}</div></div>
+      <div style="text-align:right;"><b>${x.val}</b>
+        <div style="margin-top:4px;display:flex;gap:4px;justify-content:flex-end;">
+          <button class="btn-sm btn-out" onclick="editRow('${x.t}','${x.id.replace(/'/g,"\\'")}')">${st.edit}</button>
+          <button class="btn-sm btn-red" onclick="deleteRow('${x.t}','${x.id.replace(/'/g,"\\'")}')">${st.del}</button>
+        </div>
+      </div>
+    </div>`).join('') || '<div style="color:var(--muted);font-size:12px;">No transactions recorded yet.</div>';
+}
+
+async function flushQueue(showMsg=false) {
+  if (!apiUrl || queue.length === 0) { if(showMsg) toast('Queue empty or URL not set'); return true; }
+  const remaining = [];
+  for (const item of queue) {
+    const res = await postToCloud(item);
+    if (!res.ok) remaining.push(item);
+  }
+  queue = remaining;
+  saveLocal();
+  if (showMsg) toast(queue.length === 0 ? 'All offline items synced ✅' : `${queue.length} items still pending`);
+  return queue.length === 0;
+}
+
+async function saveAndSync() {
+  apiUrl = $('apiUrl').value.trim();
+  appPin = $('appPin').value.trim();
+  localStorage.setItem('cv5_api_url', apiUrl);
+  localStorage.setItem('cv5_app_pin', appPin);
+  if (!apiUrl) return toast('Enter Apps Script Web App URL');
+  $('syncStatus').textContent = 'Syncing...';
+  await flushQueue(false);
+  try {
+    const sep = apiUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${apiUrl}${sep}action=sync&pin=${encodeURIComponent(appPin)}`, { redirect: 'follow' });
+    const json = await res.json();
+    if (json.ok && json.data) {
+      db = json.data;
+      if (json.openings) openings = { ...openings, ...json.openings };
+      saveLocal();
+      loadOpeningInputs();
+      renderAll();
+      $('syncStatus').textContent = 'Synced ✅ ' + new Date().toLocaleTimeString();
+      toast('Synced with Google Sheet ✅');
+    } else {
+      throw new Error(json.error || 'Bad response');
+    }
+  } catch (e) {
+    $('syncDot').className = 'sync-dot err';
+    $('syncStatus').textContent = 'Sync failed — check URL/PIN';
+    toast('Sync failed: ' + e.message);
+  }
+}
+
+function loadOpeningInputs() {
+  $('o_rcn_kg').value = openings.open_rcn_kg;
+  $('o_rcn_val').value = openings.open_rcn_val;
+  $('o_cash').value = openings.open_cash;
+  $('o_bank').value = openings.open_bank;
+  $('o_cust_due').value = openings.open_cust_due;
+  $('o_supp_due').value = openings.open_supp_due;
+}
+async function saveOpenings() {
+  openings = {
+    open_rcn_kg: Number($('o_rcn_kg').value||0),
+    open_rcn_val: Number($('o_rcn_val').value||0),
+    open_cash: Number($('o_cash').value||0),
+    open_bank: Number($('o_bank').value||0),
+    open_cust_due: Number($('o_cust_due').value||0),
+    open_supp_due: Number($('o_supp_due').value||0)
+  };
+  saveLocal(); renderAll();
+  const res = await postToCloud({ action:'openings', openings });
+  toast(res.ok ? 'Opening balances synced ✅' : 'Saved locally');
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify({ openings, db, exported: new Date().toISOString() }, null, 2)], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `JPT_backup_${todayStr()}.json`; a.click();
+}
+function importBackup(ev) {
+  const file = ev.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      if (obj.db) db = obj.db;
+      if (obj.openings) openings = { ...EMPTY_OPENINGS, ...obj.openings };
+      saveLocal(); loadOpeningInputs(); renderAll(); toast('Backup restored ✅');
+    } catch(e) { toast('Invalid JSON file'); }
+  };
+  r.readAsText(file);
+}
+function exportCSV() {
+  const rows = [['Invoice_ID','Date','Customer','Grade','Qty_kg','Rate','Amount','Mode','Due_Date']];
+  db.kernel_sales.forEach(r => rows.push([r.id,r.date,r.customer,r.grade,r.qty,r.rate,r.amount,r.mode,r.due_date]));
+  const csv = rows.map(r => r.map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = `JPT_kernel_sales_${todayStr()}.csv`; a.click();
+}
+
+function renderAll() {
+  renderDash(); renderStock(); renderDues(); renderLedger();
+  if (!editing) renderForm();
+}
+
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const ib = $('installBtn');
+  if (ib) ib.classList.remove('hidden');
+});
+async function triggerInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  const ib = $('installBtn');
+  if (ib) ib.classList.add('hidden');
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+  navigator.serviceWorker.addEventListener('message', ev => {
+    if (ev.data && ev.data.type === 'UPDATE_AVAILABLE') $('otaBanner').style.display = 'block';
+  });
+}
+window.addEventListener('online', () => { if (queue.length > 0) flushQueue(true); });
+
+$('apiUrl').value = apiUrl;
+$('appPin').value = appPin;
+loadOpeningInputs();
+updateQueueUI();
+applyLang();
+</script>
+</body>
+</html>
