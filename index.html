@@ -79,6 +79,19 @@
     .custom-range { display:flex; gap:8px; margin-bottom:10px; }
     .hint { font-size:11px; color:var(--muted); margin-top:4px; }
     .party-row { display:flex; gap:6px; align-items:center; margin-top:4px; } .party-row input { margin-top:0; flex:1; } .btn-contact { background:#0284c7; color:#fff; border:none; padding:10px 11px; border-radius:9px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.58); display:none; align-items:center; justify-content:center; z-index:9999; padding:16px; }
+    .modal-backdrop.open { display:flex; }
+    .modal-box { background:#fff; border-radius:16px; max-width:420px; width:100%; padding:18px; box-shadow:0 20px 40px rgba(0,0,0,0.28); border-top:5px solid var(--red); }
+    .modal-box.warn { border-top-color:#d97706; }
+    .modal-title { font-size:16px; font-weight:800; margin-bottom:8px; color:var(--dark); }
+    .modal-msg { font-size:13.5px; color:#334155; line-height:1.5; margin-bottom:16px; white-space:pre-line; }
+    .modal-actions { display:flex; gap:8px; justify-content:flex-end; }
+    .modal-actions button { width:auto; margin-top:0; padding:9px 14px; font-size:13px; }
+    .input-err { border:2px solid var(--red) !important; background:#fef2f2 !important; }
+    .install-banner { display:none; background:linear-gradient(135deg,#062f15,#0b5e38); border:1.5px solid #eab308; color:#fff; padding:11px 13px; border-radius:12px; margin-bottom:12px; align-items:center; justify-content:space-between; gap:10px; }
+    .install-banner.show { display:flex; }
+    input:disabled, select:disabled { background:#e2e8f0 !important; color:#64748b !important; cursor:not-allowed; opacity:0.75; }
   </style>
 </head>
 <body>
@@ -108,6 +121,14 @@
 <main>
   <!-- 1. DASHBOARD -->
   <section id="tab-dash">
+    <div id="dashInstallBanner" class="install-banner">
+      <div><b style="font-size:13px;" id="ib_title">📲 Install Jaya Parameswar Traders</b><div style="font-size:11px;opacity:0.9;" id="ib_sub">Add to Android Home Screen for instant & offline access</div></div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="btn-sm" style="background:#eab308;color:#062f15;padding:8px 12px;" onclick="triggerInstall()" id="ib_btn">Install</button>
+        <button type="button" class="btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;padding:8px 9px;" onclick="$('dashInstallBanner').classList.remove('show')">✕</button>
+      </div>
+    </div>
+
     <div id="emptyOnboard" class="card onboard hidden">
       <div class="card-title"><span id="ob_hdr">Welcome — Start Your Live Ledger</span></div>
       <p style="font-size:12px;color:#334155;margin:0 0 10px 0;" id="ob_txt">No transactions yet. Connect your Google Sheet in Sync, enter Opening Balances, and start adding entries directly (customers auto-save!).</p>
@@ -257,11 +278,20 @@
       <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
       <button id="installBtn" class="btn btn-green hidden" onclick="triggerInstall()">📲 Install Jaya Parameswar Traders App</button>
       <p style="font-size:12px;color:var(--muted);margin:12px 0 0 0;" id="ver_txt">
-        Jaya Parameswar Traders • Version 6.1.0 • Real-Factory Workflow • Zero-reinstall OTA updates active.
+        Jaya Parameswar Traders • Version 6.2.0 • Real-Factory Workflow • Zero-reinstall OTA updates active.
       </p>
     </div>
   </section>
 </main>
+
+
+<div id="alertModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div id="alertBox" class="modal-box">
+    <div id="alertTitle" class="modal-title"></div>
+    <div id="alertMsg" class="modal-msg"></div>
+    <div id="alertActions" class="modal-actions"></div>
+  </div>
+</div>
 
 <datalist id="partyDatalist"></datalist>
 
@@ -816,7 +846,7 @@ function renderForm(prefill=null) {
       <label>${f.grade}</label><select id="f_grade">${gOpts}</select>
       <div class="grid2"><div><label>${f.qty}</label><input id="f_qty" type="number" step="0.1" value="${prefill?prefill.qty:''}" oninput="updateCalc()"></div>
       <div><label>${f.rate}</label><input id="f_rate" type="number" step="0.1" value="${prefill?prefill.rate:''}" oninput="updateCalc()"></div></div>
-      <div class="grid2"><div><label>${f.mode}</label><select id="f_mode">${makeOpts(prefill?prefill.mode:'Cash',["Cash","Bank","Credit"])}</select></div>
+      <div class="grid2"><div><label>${f.mode}</label><select id="f_mode" onchange="toggleDueDateField()">${makeOpts(prefill?prefill.mode:'Cash',["Cash","Bank","Credit"])}</select></div>
       <div><label>${f.due}</label><input id="f_due" type="date" value="${prefill?prefill.due_date||'':''}"></div></div>`;
     updateCalc();
   } else if (t === 'raw_trade') {
@@ -827,7 +857,7 @@ function renderForm(prefill=null) {
       <div><label>${f.place}</label><input id="f_place" value="${prefill?prefill.place||'':''}"></div></div>
       <div class="grid2"><div><label>${f.qty}</label><input id="f_qty" type="number" step="0.1" value="${prefill?prefill.qty:''}" oninput="updateCalc()"></div>
       <div><label>${f.rate}</label><input id="f_rate" type="number" step="0.1" value="${prefill?prefill.rate:''}" oninput="updateCalc()"></div></div>
-      <div class="grid2"><div><label>${f.mode}</label><select id="f_mode">${makeOpts(prefill?prefill.mode:'Bank',["Cash","Bank","Credit"])}</select></div>
+      <div class="grid2"><div><label>${f.mode}</label><select id="f_mode" onchange="toggleDueDateField()">${makeOpts(prefill?prefill.mode:'Bank',["Cash","Bank","Credit"])}</select></div>
       <div><label>${f.due}</label><input id="f_due" type="date" value="${prefill?prefill.due_date||'':''}"></div></div>`;
     updateCalc();
   } else if (t === 'processing') {
@@ -843,7 +873,7 @@ function renderForm(prefill=null) {
       <label>${f.item}</label><select id="f_item">${makeOpts(prefill?prefill.item:'Thokkalu (Shells)', BYPRODUCTS)}</select>
       <div class="grid2"><div><label>${f.qty}</label><input id="f_qty" type="number" step="0.1" value="${prefill?prefill.qty:''}" oninput="updateCalc()"></div>
       <div><label>${f.rate}</label><input id="f_rate" type="number" step="0.1" value="${prefill?prefill.rate:''}" oninput="updateCalc()"></div></div>
-      <div class="grid2"><div><label>${f.mode}</label><select id="f_mode">${makeOpts(prefill?prefill.mode:'Cash',["Cash","Bank","Credit"])}</select></div>
+      <div class="grid2"><div><label>${f.mode}</label><select id="f_mode" onchange="toggleDueDateField()">${makeOpts(prefill?prefill.mode:'Cash',["Cash","Bank","Credit"])}</select></div>
       <div><label>${f.due}</label><input id="f_due" type="date" value="${prefill?prefill.due_date||'':''}"></div></div>`;
     updateCalc();
   } else if (t === 'costs_emi') {
@@ -851,7 +881,7 @@ function renderForm(prefill=null) {
       <div><label>${f.cat}</label><select id="f_cat">${makeOpts(prefill?prefill.category:'Processing Cost', COST_CATS)}</select></div></div>
       <label>${f.det}</label><input id="f_det" placeholder="e.g. Workers wages / Bank EMI / Machine repair" value="${prefill?prefill.details||'':''}">
       <div class="grid2"><div><label>${f.amt}</label><input id="f_amt" type="number" value="${prefill?prefill.amount:''}"></div>
-      <div><label>${f.mode}</label><select id="f_mode">${makeOpts(prefill?prefill.mode:'Cash',["Cash","Bank","Credit"])}</select></div></div>
+      <div><label>${f.mode}</label><select id="f_mode" onchange="toggleDueDateField()">${makeOpts(prefill?prefill.mode:'Cash',["Cash","Bank","Credit"])}</select></div></div>
       <label>${f.due}</label><input id="f_due" type="date" value="${prefill?prefill.due_date||'':''}">`;
   } else {
     const openOpts = '<option value="">-- Optional --</option>' + getOpenInvoices().map(o => `<option value="${o.id}" ${prefill&&prefill.ref_id===o.id?'selected':''}>${o.id} • ${o.party} (${fmtINR(o.balance)})</option>`).join('');
@@ -863,6 +893,7 @@ function renderForm(prefill=null) {
       <div><label>${f.amt}</label><input id="f_amt" type="number" value="${prefill?prefill.amount:''}"></div></div>
       <label>${f.notes}</label><input id="f_notes" value="${prefill?prefill.notes||'':''}">`;
   }
+  toggleDueDateField();
 }
 
 function onRefPick() {
@@ -899,67 +930,263 @@ async function postToCloud(payload) {
   }
 }
 
-async function submitEntry() {
+
+function toggleDueDateField() {
+  const modeEl = $('f_mode');
+  const dueEl = $('f_due');
+  if (!modeEl || !dueEl) return;
+  const isCredit = modeEl.value === 'Credit';
+  dueEl.disabled = !isCredit;
+  if (!isCredit) {
+    dueEl.value = '';
+    dueEl.classList.remove('input-err');
+  }
+}
+
+function showModal(type, title, msg, onConfirm=null) {
+  const modal = $('alertModal');
+  const box = $('alertBox');
+  const actions = $('alertActions');
+  box.className = 'modal-box' + (type === 'warn' ? ' warn' : '');
+  $('alertTitle').textContent = (type === 'warn' ? '⚠️ ' : '❌ ') + title;
+  $('alertMsg').textContent = msg;
+  actions.innerHTML = '';
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'btn btn-out';
+  closeBtn.textContent = type === 'warn'
+    ? (lang === 'te' ? 'వెనక్కి' : 'Go Back')
+    : (lang === 'te' ? 'సరే' : 'OK');
+  closeBtn.onclick = () => modal.classList.remove('open');
+  actions.appendChild(closeBtn);
+
+  if (type === 'warn' && typeof onConfirm === 'function') {
+    const okBtn = document.createElement('button');
+    okBtn.type = 'button';
+    okBtn.className = 'btn';
+    okBtn.style.background = '#d97706';
+    okBtn.textContent = lang === 'te' ? 'అయినా సేవ్ చేయి' : 'Save Anyway';
+    okBtn.onclick = () => { modal.classList.remove('open'); onConfirm(); };
+    actions.appendChild(okBtn);
+  }
+  modal.classList.add('open');
+}
+
+function cleanPhoneNumber(raw) {
+  if (!raw) return '';
+  let d = String(raw).replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  return d;
+}
+
+let isSaving = false;
+
+async function submitEntry(bypassWarnings=false) {
+  if (isSaving) return;
+  document.querySelectorAll('.input-err').forEach(el => el.classList.remove('input-err'));
+
   const t = $('entryType').value;
-  const msg = I18N[lang].msg;
+  const te = (lang === 'te');
+  const errors = [];
+  const warnings = [];
+  let firstErrEl = null;
+  const flag = (id, enMsg, teMsg) => {
+    const el = $(id);
+    if (el) { el.classList.add('input-err'); if (!firstErrEl) firstErrEl = el; }
+    errors.push('• ' + (te ? teMsg : enMsg));
+  };
+  const warn = (enMsg, teMsg) => warnings.push('• ' + (te ? teMsg : enMsg));
+
   const prefixes = {kernel_sales:'KS',raw_trade:'RT',processing:'PR',byproduct_sales:'BP',costs_emi:'CE',cash_bank:'CB'};
   const id = editing ? editing.id : genId(prefixes[t]);
+  const today = todayStr();
   let row = null;
+  let partyUpsertArgs = null;
+
+  // Compute current godown RCN stock (adding back old row qty if editing)
+  const m = calcCoreMetrics();
+  let availRcnKg = m.closingRcnKg;
+  if (editing) {
+    const oldItem = db[editing.table]?.find(x => x.id === editing.id);
+    if (oldItem) {
+      if (editing.table === 'processing') availRcnKg += Number(oldItem.rcn_sent || 0);
+      else if (editing.table === 'raw_trade' && oldItem.type === 'Raw Sale') availRcnKg += Number(oldItem.qty || 0);
+      else if (editing.table === 'raw_trade' && oldItem.type === 'Purchase') availRcnKg -= Number(oldItem.qty || 0);
+    }
+  }
+
+  const dt = $('f_date')?.value || '';
+  if (!dt) flag('f_date', 'Date is required.', 'తేదీ తప్పనిసరి.');
+  else if (dt > today) warn(
+    `Date (${dt}) is in the future — it will not appear in today's Summary.`,
+    `తేదీ (${dt}) భవిష్యత్తులో ఉంది — ఈరోజు సారాంశంలో కనిపించదు.`
+  );
+
+  // Validate Phone if field exists and non-empty
+  let phone = '';
+  if ($('f_phone')) {
+    const rawPh = $('f_phone').value.trim();
+    if (rawPh) {
+      phone = cleanPhoneNumber(rawPh);
+      if (phone.length !== 10) flag('f_phone', 'Phone number must be 10 digits (or leave blank).', 'ఫోన్ నంబర్ 10 అంకెలు ఉండాలి (లేదా ఖాళీగా వదలండి).');
+    }
+  }
+
+  // Common Credit Due Date validation helper
+  const validateCreditDue = (mode, due) => {
+    if (mode === 'Credit') {
+      if (due && dt && due < dt) {
+        flag('f_due', 'Due Date cannot be earlier than Transaction Date.', 'గడువు తేదీ లావాదేవీ తేదీ కంటే ముందు ఉండకూడదు.');
+      }
+      if (!due) {
+        warn('No Due Date entered for Credit entry. Overdue alerts will not trigger.', 'అరువు ఎంట్రీకి గడువు తేదీ ఇవ్వలేదు. గడువు అలర్ట్‌లు రావు.');
+      }
+      return due;
+    }
+    return '';
+  };
 
   if (t === 'kernel_sales') {
-    const dt = $('f_date').value, party = $('f_party').value.trim(), phone = $('f_phone').value.trim(), place = $('f_place').value.trim();
-    const grd = $('f_grade').value, qty = Number($('f_qty').value), rate = Number($('f_rate').value), mode = $('f_mode').value, due = $('f_due').value;
-    if (!dt || !party || qty <= 0 || rate <= 0) return toast(msg.fill_req);
-    row = { id, date:dt, customer:party, phone, place, grade:grd, qty, rate, amount:qty*rate, mode, due_date:mode==='Credit'?due:'' };
-    upsertPartyLocal(party, 'Customer', phone, place, dt);
+    const party = $('f_party').value.trim(), place = $('f_place').value.trim();
+    const grd = $('f_grade').value, qty = Number($('f_qty').value), rate = Number($('f_rate').value), mode = $('f_mode').value;
+    const due = validateCreditDue(mode, $('f_due').value);
+    if (!party) flag('f_party', 'Customer Name is required.', 'కస్టమర్ పేరు తప్పనిసరి.');
+    if (!(qty > 0)) flag('f_qty', 'Qty (kg) must be greater than 0.', 'బరువు (కిలో) 0 కంటే ఎక్కువ ఉండాలి.');
+    if (!(rate > 0)) flag('f_rate', 'Rate (₹/kg) must be greater than 0.', 'రేటు (₹/కిలో) 0 కంటే ఎక్కువ ఉండాలి.');
+    const amt = qty * rate;
+    if (amt > 2500000) warn(`Large amount: ${fmtINR(amt)}. Please verify Qty & Rate.`, `పెద్ద మొత్తం: ${fmtINR(amt)}. దయచేసి బరువు & రేటు సరిచూడండి.`);
+    row = { id, date:dt, customer:party, phone, place, grade:grd, qty, rate, amount:amt, mode, due_date:due };
+    partyUpsertArgs = [party, 'Customer', phone, place, dt];
   } else if (t === 'raw_trade') {
-    const dt = $('f_date').value, typ = $('f_type').value, party = $('f_party').value.trim(), phone = $('f_phone').value.trim(), place = $('f_place').value.trim();
-    const qty = Number($('f_qty').value), rate = Number($('f_rate').value), mode = $('f_mode').value, due = $('f_due').value;
-    if (!dt || !party || qty <= 0 || rate <= 0) return toast(msg.fill_req);
-    row = { id, date:dt, party, phone, place, type:typ, qty, rate, amount:qty*rate, mode, due_date:mode==='Credit'?due:'' };
-    upsertPartyLocal(party, typ==='Purchase'?'Supplier':'Customer', phone, place, dt);
+    const typ = $('f_type').value, party = $('f_party').value.trim(), place = $('f_place').value.trim();
+    const qty = Number($('f_qty').value), rate = Number($('f_rate').value), mode = $('f_mode').value;
+    const due = validateCreditDue(mode, $('f_due').value);
+    if (!party) flag('f_party', 'Party Name is required.', 'పార్టీ పేరు తప్పనిసరి.');
+    if (!(qty > 0)) flag('f_qty', 'Net Qty (kg) must be greater than 0.', 'నికర బరువు (కిలో) 0 కంటే ఎక్కువ ఉండాలి.');
+    if (!(rate > 0)) flag('f_rate', 'Rate (₹/kg) must be greater than 0.', 'రేటు (₹/కిలో) 0 కంటే ఎక్కువ ఉండాలి.');
+    // HARD ERROR BLOCK: Negative RCN Godown Stock on Raw Sale
+    if (typ === 'Raw Sale' && qty > 0 && qty > availRcnKg + 0.001) {
+      flag('f_qty',
+        `Insufficient RCN Godown Stock! Available: ${availRcnKg.toFixed(1)} kg, Entered: ${qty.toFixed(1)} kg.`,
+        `గోడౌన్‌లో పిక్కల నిల్వ సరిపోదు! ఉన్న నిల్వ: ${availRcnKg.toFixed(1)} kg, మీరు వేసింది: ${qty.toFixed(1)} kg.`
+      );
+    }
+    const amt = qty * rate;
+    if (amt > 2500000) warn(`Large amount: ${fmtINR(amt)}. Please verify Qty & Rate.`, `పెద్ద మొత్తం: ${fmtINR(amt)}. దయచేసి బరువు & రేటు సరిచూడండి.`);
+    row = { id, date:dt, party, phone, place, type:typ, qty, rate, amount:amt, mode, due_date:due };
+    partyUpsertArgs = [party, typ==='Purchase'?'Supplier':'Customer', phone, place, dt];
   } else if (t === 'processing') {
-    const dt = $('f_date').value, sent = Number($('f_qty').value), notes = $('f_notes').value.trim();
-    if (!dt || sent <= 0) return toast(msg.fill_req);
+    const sent = Number($('f_qty').value), notes = $('f_notes').value.trim();
+    if (!(sent > 0)) flag('f_qty', 'RCN Sent (kg) must be greater than 0.', 'ప్రాసెసింగ్‌కు పంపిన పిక్కలు (కిలో) 0 కంటే ఎక్కువ ఉండాలి.');
+    // HARD ERROR BLOCK: Negative RCN Godown Stock on Processing
+    if (sent > 0 && sent > availRcnKg + 0.001) {
+      flag('f_qty',
+        `Insufficient RCN Godown Stock! Available: ${availRcnKg.toFixed(1)} kg, Entered: ${sent.toFixed(1)} kg.`,
+        `గోడౌన్‌లో పిక్కల నిల్వ సరిపోదు! ఉన్న నిల్వ: ${availRcnKg.toFixed(1)} kg, మీరు వేసింది: ${sent.toFixed(1)} kg.`
+      );
+    }
     row = { id, date:dt, rcn_sent:sent, notes };
   } else if (t === 'byproduct_sales') {
-    const dt = $('f_date').value, buyer = $('f_party').value.trim(), phone = $('f_phone').value.trim(), place = $('f_place').value.trim();
-    const item = $('f_item').value, qty = Number($('f_qty').value), rate = Number($('f_rate').value), mode = $('f_mode').value, due = $('f_due').value;
-    if (!dt || !buyer || qty <= 0 || rate <= 0) return toast(msg.fill_req);
-    row = { id, date:dt, buyer, phone, place, item, qty, rate, amount:qty*rate, mode, due_date:mode==='Credit'?due:'' };
-    upsertPartyLocal(buyer, 'Customer', phone, place, dt);
+    const buyer = $('f_party').value.trim(), place = $('f_place').value.trim();
+    const item = $('f_item').value, qty = Number($('f_qty').value), rate = Number($('f_rate').value), mode = $('f_mode').value;
+    const due = validateCreditDue(mode, $('f_due').value);
+    if (!buyer) flag('f_party', 'Buyer Name is required.', 'కొనుగోలుదారు పేరు తప్పనిసరి.');
+    if (!(qty > 0)) flag('f_qty', 'Qty (kg) must be greater than 0.', 'బరువు (కిలో) 0 కంటే ఎక్కువ ఉండాలి.');
+    if (!(rate > 0)) flag('f_rate', 'Rate (₹/kg) must be greater than 0.', 'రేటు (₹/కిలో) 0 కంటే ఎక్కువ ఉండాలి.');
+    const amt = qty * rate;
+    if (amt > 2500000) warn(`Large amount: ${fmtINR(amt)}. Please verify Qty & Rate.`, `పెద్ద మొత్తం: ${fmtINR(amt)}. దయచేసి బరువు & రేటు సరిచూడండి.`);
+    row = { id, date:dt, buyer, phone, place, item, qty, rate, amount:amt, mode, due_date:due };
+    partyUpsertArgs = [buyer, 'Customer', phone, place, dt];
   } else if (t === 'costs_emi') {
-    const dt = $('f_date').value, cat = $('f_cat').value, det = $('f_det').value.trim(), amt = Number($('f_amt').value), mode = $('f_mode').value, due = $('f_due').value;
-    if (!dt || amt <= 0) return toast(msg.fill_req);
-    row = { id, date:dt, category:cat, details:det, amount:amt, mode, due_date:mode==='Credit'?due:'' };
+    const cat = $('f_cat').value, det = $('f_det').value.trim(), amt = Number($('f_amt').value), mode = $('f_mode').value;
+    const due = validateCreditDue(mode, $('f_due').value);
+    if (!(amt > 0)) flag('f_amt', 'Amount (₹) must be greater than 0.', 'మొత్తం (₹) 0 కంటే ఎక్కువ ఉండాలి.');
+    if (amt > 2500000) warn(`Large cost amount: ${fmtINR(amt)}. Please verify.`, `పెద్ద ఖర్చు మొత్తం: ${fmtINR(amt)}. దయచేసి సరిచూడండి.`);
+    row = { id, date:dt, category:cat, details:det, amount:amt, mode, due_date:due };
   } else {
-    const dt = $('f_date').value, typ = $('f_type').value, party = $('f_party').value.trim(), mode = $('f_mode').value, amt = Number($('f_amt').value), ref = $('f_ref').value, notes = $('f_notes').value.trim();
-    if (!dt || !party || amt <= 0) return toast(msg.fill_req);
+    const typ = $('f_type').value, party = $('f_party').value.trim(), mode = $('f_mode').value, amt = Number($('f_amt').value), ref = $('f_ref').value, notes = $('f_notes').value.trim();
+    if (!party) flag('f_party', 'Party Name is required.', 'పార్టీ పేరు తప్పనిసరి.');
+    if (!(amt > 0)) flag('f_amt', 'Amount (₹) must be greater than 0.', 'మొత్తం (₹) 0 కంటే ఎక్కువ ఉండాలి.');
+    if (ref) {
+      const inv = getOpenInvoices().find(o => o.id === ref);
+      if (inv) {
+        let openBal = inv.balance;
+        if (editing && editing.table === 'cash_bank') {
+          const oldCb = db.cash_bank.find(c => c.id === editing.id);
+          if (oldCb && oldCb.ref_id === ref) openBal += Number(oldCb.amount || 0);
+        }
+        if (amt > openBal + 0.01) {
+          warn(
+            `Overpayment: Invoice ${ref} balance is ${fmtINR(openBal)}, you entered ${fmtINR(amt)} (excess ${fmtINR(amt - openBal)}).`,
+            `ఎక్కువ చెల్లింపు: బిల్లు ${ref} బాకీ ${fmtINR(openBal)}, మీరు వేసింది ${fmtINR(amt)}.`
+          );
+        }
+        if (inv.kind === 'rec' && (typ === 'Supplier Payment' || typ === 'Other Payment')) {
+          warn(`Invoice ${ref} is a Customer Receivable, but Type is "${typ}".`, `బిల్లు ${ref} కస్టమర్ బాకీ, కానీ మీరు "${optLbl(typ)}" ఎంచుకున్నారు.`);
+        }
+        if (inv.kind === 'pay' && (typ === 'Customer Receipt' || typ === 'Other Receipt')) {
+          warn(`Invoice ${ref} is a Payable, but Type is "${typ}".`, `బిల్లు ${ref} మనం ఇవ్వాల్సిన బాకీ, కానీ మీరు "${optLbl(typ)}" ఎంచుకున్నారు.`);
+        }
+      }
+    }
     row = { id, date:dt, party, type:typ, mode, amount:amt, ref_id:ref, notes };
-    upsertPartyLocal(party, typ==='Supplier Payment'?'Supplier':'Customer', '', '', dt);
+    partyUpsertArgs = [party, typ==='Supplier Payment'?'Supplier':'Customer', '', '', dt];
   }
 
-  const action = editing ? 'update' : 'add';
-  if (editing) {
-    const idx = db[t].findIndex(x => x.id === editing.id);
-    if (idx >= 0) db[t][idx] = row; else db[t].push(row);
-  } else {
-    db[t].push(row);
+  // Show Hard Error Modal (Blocks Save)
+  if (errors.length > 0) {
+    if (firstErrEl) firstErrEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showModal('err', te ? 'దయచేసి తప్పులను సరిచేయండి' : 'Please Fix Entry Errors', errors.join('\n'));
+    return;
   }
-  cancelEdit(false);
-  saveLocal();
-  renderAll();
 
-  const payload = { action, table: t, row };
-  const res = await postToCloud(payload);
-  if (res.ok) {
-    $('syncStatus').textContent = msg.saved_cloud;
-    toast(msg.saved_cloud);
-  } else {
-    queue.push(payload);
+  // Show Warning Modal (Confirmable Save Anyway)
+  if (!bypassWarnings && warnings.length > 0) {
+    showModal('warn', te ? 'హెచ్చరిక — నిర్ధారించండి' : 'Warning — Please Confirm', warnings.join('\n'), () => submitEntry(true));
+    return;
+  }
+
+  // Proceed to Save with Double-Tap Protection
+  const saveBtn = $('b_save');
+  isSaving = true;
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = te ? 'సేవ్ అవుతోంది...' : 'Saving...'; }
+
+  try {
+    if (partyUpsertArgs) upsertPartyLocal(...partyUpsertArgs);
+    const action = editing ? 'update' : 'add';
+    if (editing) {
+      const idx = db[t].findIndex(x => x.id === editing.id);
+      if (idx >= 0) db[t][idx] = row; else db[t].push(row);
+    } else {
+      db[t].push(row);
+    }
+    cancelEdit(false);
     saveLocal();
-    $('syncStatus').textContent = msg.saved_off;
-    toast(msg.saved_off);
+    renderAll();
+
+    const msg = I18N[lang].msg;
+    const payload = { action, table: t, row };
+    const res = await postToCloud(payload);
+    if (res.ok) {
+      $('syncStatus').textContent = msg.saved_cloud;
+      toast(msg.saved_cloud);
+    } else {
+      queue.push(payload);
+      saveLocal();
+      $('syncStatus').textContent = msg.saved_off;
+      if (apiUrl) {
+        showModal('warn', te ? 'ఆఫ్‌లైన్‌లో సేవ్ అయ్యింది' : 'Saved Offline (Queued)',
+          te ? 'ఇంటర్నెట్ లేదా గూగుల్ షీట్ సింక్ విఫలమైంది. ఎంట్రీ మీ ఫోన్‌లో సురక్షితంగా సేవ్ అయ్యింది — నెట్ వచ్చాక ఆటోమేటిక్‌గా షీట్‌కు వెళ్తుంది.'
+             : 'Cloud sync could not complete right now. Your entry is safely saved on this device and queued to auto-sync when online.');
+      } else {
+        toast(msg.saved_off);
+      }
+    }
+  } finally {
+    isSaving = false;
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = I18N[lang].b_save; }
   }
 }
 
@@ -1033,7 +1260,12 @@ async function saveAndSync() {
   appPin = $('appPin').value.trim();
   localStorage.setItem('jpt6_api_url', apiUrl);
   localStorage.setItem('jpt6_app_pin', appPin);
-  if (!apiUrl) return toast('Enter Apps Script Web App URL');
+  if (!apiUrl) return showModal('err', lang==='te'?'URL అవసరం':'Missing URL', lang==='te'?'Google Apps Script Web App URL నమోదు చేయండి.':'Please enter your Google Apps Script Web App URL.');
+  if (!apiUrl.startsWith('https://script.google.com/') || !apiUrl.endsWith('/exec')) {
+    return showModal('err', lang==='te'?'తప్పు Web App URL':'Invalid Apps Script URL',
+      lang==='te'?'URL తప్పనిసరిగా https://script.google.com/... తో మొదలై /exec తో ముగియాలి (Google Sheet లింక్ కాదు).'
+                 :'URL must start with https://script.google.com/ and end with /exec (do not paste the Google Sheet URL).');
+  }
   $('syncStatus').textContent = 'Syncing...';
   await flushQueue(false);
   try {
@@ -1066,15 +1298,16 @@ function loadOpeningInputs() {
   $('o_yield').value = openings.est_yield_pct;
 }
 async function saveOpenings() {
-  openings = {
-    open_rcn_kg: Number($('o_rcn_kg').value||0),
-    open_rcn_val: Number($('o_rcn_val').value||0),
-    open_cash: Number($('o_cash').value||0),
-    open_bank: Number($('o_bank').value||0),
-    open_cust_due: Number($('o_cust_due').value||0),
-    open_supp_due: Number($('o_supp_due').value||0),
-    est_yield_pct: Number($('o_yield').value||23)
-  };
+  const rKg = Number($('o_rcn_kg').value||0), rVal = Number($('o_rcn_val').value||0);
+  const csh = Number($('o_cash').value||0), bnk = Number($('o_bank').value||0);
+  const cDue = Number($('o_cust_due').value||0), sDue = Number($('o_supp_due').value||0);
+  const yld = Number($('o_yield').value||23);
+  const errs = [];
+  if (rKg < 0 || rVal < 0 || cDue < 0 || sDue < 0) errs.push(lang==='te'?'• ప్రారంభ పిక్కలు, విలువ లేదా బాకీలు నెగెటివ్ ఉండకూడదు.':'• Opening RCN, Value, and Dues cannot be negative.');
+  if (rKg > 0 && rVal === 0) errs.push(lang==='te'?'• ప్రారంభ పిక్కలు ఉంటే వాటి విలువ (₹) కూడా నమోదు చేయండి.':'• Opening RCN Value (₹) is required when Opening RCN (kg) > 0.');
+  if (yld < 5 || yld > 50) errs.push(lang==='te'?'• అంచనా దిగుబడి శాతం 5% నుండి 50% మధ్య ఉండాలి.':'• Est. Kernel Yield % must be between 5% and 50%.');
+  if (errs.length) return showModal('err', lang==='te'?'తప్పు ప్రారంభ నిల్వలు':'Invalid Opening Balances', errs.join('\n'));
+  openings = { open_rcn_kg: rKg, open_rcn_val: rVal, open_cash: csh, open_bank: bnk, open_cust_due: cDue, open_supp_due: sDue, est_yield_pct: yld };
   saveLocal(); renderAll();
   const res = await postToCloud({ action:'openings', openings });
   toast(res.ok ? 'Opening balances synced ✅' : 'Saved locally');
@@ -1114,11 +1347,18 @@ let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); deferredPrompt = e;
   const ib = $('installBtn'); if (ib) ib.classList.remove('hidden');
+  const dbn = $('dashInstallBanner'); if (dbn) dbn.classList.add('show');
+});
+window.addEventListener('appinstalled', () => {
+  const ib = $('installBtn'); if (ib) ib.classList.add('hidden');
+  const dbn = $('dashInstallBanner'); if (dbn) dbn.classList.remove('show');
 });
 async function triggerInstall() {
   if (!deferredPrompt) return;
   deferredPrompt.prompt(); await deferredPrompt.userChoice;
-  deferredPrompt = null; const ib = $('installBtn'); if (ib) ib.classList.add('hidden');
+  deferredPrompt = null;
+  const ib = $('installBtn'); if (ib) ib.classList.add('hidden');
+  const dbn = $('dashInstallBanner'); if (dbn) dbn.classList.remove('show');
 }
 
 if ('serviceWorker' in navigator) {

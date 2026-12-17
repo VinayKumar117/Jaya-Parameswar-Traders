@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jpt-v6-1-0';
+const CACHE_NAME = 'jpt-v6-2-0';
 const ASSETS = [
   './',
   './index.html',
@@ -10,8 +10,11 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => Promise.allSettled(ASSETS.map(url => cache.add(url))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', event => {
@@ -30,8 +33,10 @@ self.addEventListener('fetch', event => {
   if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) return;
   event.respondWith(
     fetch(event.request).then(res => {
-      const clone = res.clone();
-      caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
+      if (res && res.status === 200) {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
+      }
       return res;
     }).catch(() => caches.match(event.request))
   );
