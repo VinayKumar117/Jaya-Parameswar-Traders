@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Jaya Parameswar Traders | జయ పరమేశ్వర ట్రేడర్స్</title>
+  <title>JP</title>
   <style>
     :root {
       --bg:#f1f5f9; --card:#ffffff; --dark:#0f172a; --muted:#64748b; --border:#e2e8f0;
@@ -103,7 +103,7 @@
   <div class="hdr-left">
     <img src="./icon-192.png" class="hdr-logo" alt="JP Logo" onerror="this.style.display='none'" />
     <div>
-      <h1 id="t_title">Jaya Parameswar Traders</h1>
+      <h1 id="t_title">JP</h1>
       <div class="hdr-sub" id="t_sub">Cashew Processing & Financial Tracker</div>
     </div>
   </div>
@@ -122,7 +122,7 @@
   <!-- 1. DASHBOARD -->
   <section id="tab-dash">
     <div id="dashInstallBanner" class="install-banner">
-      <div><b style="font-size:13px;" id="ib_title">📲 Install Jaya Parameswar Traders</b><div style="font-size:11px;opacity:0.9;" id="ib_sub">Add to Android Home Screen for instant & offline access</div></div>
+      <div><b style="font-size:13px;" id="ib_title">📲 Install JP</b><div style="font-size:11px;opacity:0.9;" id="ib_sub">Add to Android Home Screen for instant & offline access</div></div>
       <div style="display:flex;gap:6px;align-items:center;">
         <button type="button" class="btn-sm" style="background:#eab308;color:#062f15;padding:8px 12px;" onclick="triggerInstall()" id="ib_btn">Install</button>
         <button type="button" class="btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;padding:8px 9px;" onclick="$('dashInstallBanner').classList.remove('show')">✕</button>
@@ -244,8 +244,7 @@
   <section id="tab-set" class="hidden">
     <div class="card">
       <div class="card-title"><span id="set_sync_hdr">Google Sheets Real-Time Sync</span></div>
-      <label id="l_url">Google Apps Script Web App URL</label>
-      <input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div style="background:#dcfce7;color:#166534;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:8px;" id="cloudConnBadge">✅ JP Cloud Sheet Connected (Auto-Sync Ready)</div>
       <label id="l_pin">Optional Security PIN (matches Code.gs APP_PIN)</label>
       <input id="appPin" type="password" placeholder="Leave blank if no PIN set" />
       <div class="grid2">
@@ -276,9 +275,9 @@
       </div>
       <button class="btn btn-out" onclick="document.getElementById('importFile').click()" id="b_imp_json">Restore JSON Backup</button>
       <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
-      <button id="installBtn" class="btn btn-green hidden" onclick="triggerInstall()">📲 Install Jaya Parameswar Traders App</button>
+      <button id="installBtn" class="btn btn-green hidden" onclick="triggerInstall()">📲 Install JP App</button>
       <p style="font-size:12px;color:var(--muted);margin:12px 0 0 0;" id="ver_txt">
-        Jaya Parameswar Traders • Version 6.2.0 • Real-Factory Workflow • Zero-reinstall OTA updates active.
+        JP • Version 6.3.0 • Real-Factory Workflow • Zero-reinstall OTA updates active.
       </p>
     </div>
   </section>
@@ -312,8 +311,8 @@ const COST_CATS = ["Processing Cost", "Maintenance", "Persons / Labour", "Monthl
 
 const I18N = {
   en: {
-    t_title:"Jaya Parameswar Traders", t_sub:"Cashew Processing & Financial Tracker", langBtn:"తెలుగు",
-    ob_hdr:"Welcome — Start Your Live Ledger", ob_txt:"No entries yet. Connect Google Sheet in Sync, enter Opening Balances, and start logging trades directly (customers auto-save!).", ob_btn1:"⚙️ Connect Sheet", ob_btn2:"➕ First Entry",
+    t_title:"JP", t_sub:"Cashew Processing & Financial Tracker", langBtn:"తెలుగు",
+    ob_hdr:"Welcome — Start Your Live Ledger", ob_txt:"No entries yet. Your JP Cloud Sheet is pre-connected — set Opening Balances or start adding entries directly (customers auto-save!).", ob_btn1:"🔄 Sync Sheet", ob_btn2:"➕ First Entry",
     p_daily:"Daily", p_weekly:"Weekly", p_monthly:"Monthly", p_yearly:"Yearly", p_fy:"FY Apr–Mar", p_custom:"Custom", p_all:"All",
     k_rev_lbl:"Total Revenue", k_np_lbl:"True Net Profit", k_cash_lbl:"Closing Cash", k_bank_lbl:"Closing Bank",
     k_rec_lbl:"Customer Due", k_pay_lbl:"Total Payables", pnl_hdr:"True Profit & Loss (After ALL Costs & EMIs)", chart_hdr:"Monthly Sales vs Collections",
@@ -321,7 +320,7 @@ const I18N = {
     st_rcn_lbl:"RCN Godown Stock", st_wip_lbl:"In Processing (Last 4 Days)", st_pipe_hdr:"Processing Pipeline (No Mid-Weighing)",
     st_sales_hdr:"Graded Kernel & Byproduct Sales", th_item:"Grade / Byproduct", th_q:"Sold (kg)", th_r:"Avg ₹/kg", th_v:"Total (₹)", st_proc_log_hdr:"Recent RCN Sent to Processing",
     d_rec_btn:"Customer Receivables", d_pay_btn:"Supplier & Cost Payables", d_par_btn:"Parties (Auto-Saved)", ag_hdr:"Aging Buckets", dues_list_hdr:"Open Invoices",
-    set_sync_hdr:"Google Sheets Real-Time Sync", l_url:"Google Apps Script Web App URL", l_pin:"Optional Security PIN", b_sync:"Test & Sync Now", b_retry:"Retry Offline Queue",
+    set_sync_hdr:"Google Sheets Real-Time Sync", l_pin:"Optional Security PIN", b_sync:"Sync Now", b_retry:"Retry Offline Queue",
     set_op_hdr:"Opening Balances & WIP Yield Setting", l_orcn:"Opening RCN (kg)", l_orcnv:"Opening RCN Value (₹)", l_ocash:"Opening Cash (₹)", l_obank:"Opening Bank (₹)", l_ocdue:"Opening Cust. Due (₹)", l_osdue:"Opening Supp. Due (₹)", l_eyld:"Est. Kernel Yield % (for WIP)",
     b_save_op:"Save Opening Balances", set_bk_hdr:"Backup, Export & Install", b_exp_json:"Backup JSON", b_exp_csv:"Export Sales CSV", b_imp_json:"Restore JSON Backup",
     nl_dash:"Dashboard", nl_add:"Entry", nl_stock:"Stock", nl_dues:"Dues", nl_set:"Sync", calcLbl:"Calculated Total",
@@ -346,8 +345,8 @@ const I18N = {
     msg:{saved_cloud:"Saved & synced to Google Sheet ✅", saved_off:"Saved offline — queued for auto-sync", fill_req:"Please fill all required fields with valid numbers"}
   },
   te: {
-    t_title:"జయ పరమేశ్వర ట్రేడర్స్", t_sub:"జీడిపప్పు ప్రాసెసింగ్ & ఆర్థిక నిర్వహణ", langBtn:"English",
-    ob_hdr:"స్వాగతం — మీ వ్యాపార ఖాతా ప్రారంభించండి", ob_txt:"ఇంకా ఎంట్రీలు లేవు. Sync లో గూగుల్ షీట్ కనెక్ట్ చేసి, నేరుగా లావాదేవీలు నమోదు చేయండి (కస్టమర్ వివరాలు ఆటోమేటిక్‌గా సేవ్ అవుతాయి!).", ob_btn1:"⚙️ షీట్ కనెక్ట్", ob_btn2:"➕ మొదటి ఎంట్రీ",
+    t_title:"JP", t_sub:"జీడిపప్పు ప్రాసెసింగ్ & ఆర్థిక నిర్వహణ", langBtn:"English",
+    ob_hdr:"స్వాగతం — మీ వ్యాపార ఖాతా ప్రారంభించండి", ob_txt:"ఇంకా ఎంట్రీలు లేవు. మీ JP గూగుల్ షీట్ కనెక్ట్ అయ్యి ఉంది — ప్రారంభ నిల్వలు సెట్ చేసి నేరుగా లావాదేవీలు నమోదు చేయండి!", ob_btn1:"🔄 షీట్ సింక్", ob_btn2:"➕ మొదటి ఎంట్రీ",
     p_daily:"రోజువారీ", p_weekly:"వారం", p_monthly:"నెలవారీ", p_yearly:"సంవత్సరం", p_fy:"ఆర్థిక సంవత్సరం", p_custom:"తేదీ ఎంపిక", p_all:"అన్నీ",
     k_rev_lbl:"మొత్తం ఆదాయం", k_np_lbl:"అసలు నికర లాభం", k_cash_lbl:"నగదు నిల్వ", k_bank_lbl:"బ్యాంకు నిల్వ",
     k_rec_lbl:"కస్టమర్ బాకీలు", k_pay_lbl:"మనం ఇవ్వాల్సినవి", pnl_hdr:"లాభ-నష్టాలు (అన్ని ఖర్చులు & EMI పోగా)", chart_hdr:"నెలవారీ అమ్మకాలు vs వసూళ్లు",
@@ -355,7 +354,7 @@ const I18N = {
     st_rcn_lbl:"గోడౌన్ పిక్కల నిల్వ", st_wip_lbl:"ప్రాసెసింగ్‌లో ఉన్నవి (గత 4 రోజులు)", st_pipe_hdr:"ప్రాసెసింగ్ స్థితి (మధ్యలో కొలత అవసరం లేదు)",
     st_sales_hdr:"పప్పు & ఉప-ఉత్పత్తుల (తొక్కులు/పొర) అమ్మకాలు", th_item:"గ్రేడ్ / ఉప-ఉత్పత్తి", th_q:"అమ్మినవి (కిలో)", th_r:"సగటు ₹/కిలో", th_v:"మొత్తం (₹)", st_proc_log_hdr:"ప్రాసెసింగ్‌కు పంపిన పిక్కలు",
     d_rec_btn:"రావాల్సిన బాకీలు", d_pay_btn:"ఇవ్వాల్సిన బాకీలు", d_par_btn:"పార్టీలు (ఆటో-సేవ్)", ag_hdr:"బాకీల వయస్సు", dues_list_hdr:"పెండింగ్ బిల్లులు",
-    set_sync_hdr:"గూగుల్ షీట్స్ రియల్-టైమ్ సింక్", l_url:"Google Apps Script Web App URL", l_pin:"సెక్యూరిటీ PIN (ఐచ్ఛికం)", b_sync:"సింక్ చేయండి", b_retry:"ఆఫ్‌లైన్ క్యూ పంపు",
+    set_sync_hdr:"గూగుల్ షీట్స్ రియల్-టైమ్ సింక్", l_pin:"సెక్యూరిటీ PIN (ఐచ్ఛికం)", b_sync:"సింక్ చేయండి", b_retry:"ఆఫ్‌లైన్ క్యూ పంపు",
     set_op_hdr:"ప్రారంభ నిల్వలు & దిగుబడి అంచనా", l_orcn:"ప్రారంభ పిక్కలు (కిలో)", l_orcnv:"ప్రారంభ పిక్కల విలువ (₹)", l_ocash:"ప్రారంభ నగదు (₹)", l_obank:"ప్రారంభ బ్యాంకు (₹)", l_ocdue:"ప్రారంభ కస్టమర్ బాకీ (₹)", l_osdue:"ప్రారంభ సరఫరాదారు బాకీ (₹)", l_eyld:"అంచనా దిగుబడి % (WIP కోసం)",
     b_save_op:"ప్రారంభ నిల్వలు సేవ్ చేయండి", set_bk_hdr:"బ్యాకప్, ఎగుమతి & ఇన్‌స్టాల్", b_exp_json:"JSON బ్యాకప్", b_exp_csv:"CSV ఎగుమతి", b_imp_json:"JSON రిస్టోర్",
     nl_dash:"సారాంశం", nl_add:"ఎంట్రీ", nl_stock:"నిల్వ", nl_dues:"బాకీలు", nl_set:"సింక్", calcLbl:"మొత్తం విలువ",
@@ -392,7 +391,8 @@ let editing = null;
 let openings = JSON.parse(localStorage.getItem('jpt6_openings') || JSON.stringify(EMPTY_OPENINGS));
 let db = JSON.parse(localStorage.getItem('jpt6_db') || JSON.stringify(EMPTY_DB));
 let queue = JSON.parse(localStorage.getItem('jpt6_queue') || '[]');
-let apiUrl = localStorage.getItem('jpt6_api_url') || '';
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbx044e79aNOfr-C7yMo4xMmIrNBxwxh8M1m4QUY7pysOk3sq1XrUDDGk4Dc84xqNXgB/exec';
+let apiUrl = DEFAULT_API_URL;
 let appPin = localStorage.getItem('jpt6_app_pin') || '';
 
 const $ = id => document.getElementById(id);
@@ -798,8 +798,8 @@ function renderDues() {
     const pObj = db.parties.find(p => p.name === x.party);
     const phone = pObj ? (pObj.phone||'').replace(/\D/g,'') : '';
     const waText = encodeURIComponent(lang==='te'
-      ? `నమస్కారం ${x.party}, బిల్లు ${x.id} కు ₹${Math.round(x.balance)} బాకీ ఉంది (గడువు తేదీ: ${x.due_date}). దయచేసి చెల్లించగలరు — జయ పరమేశ్వర ట్రేడర్స్.`
-      : `Hello ${x.party}, gentle reminder for Invoice ${x.id} balance ₹${Math.round(x.balance)} (Due: ${x.due_date}). Thank you — Jaya Parameswar Traders.`);
+      ? `నమస్కారం ${x.party}, బిల్లు ${x.id} కు ₹${Math.round(x.balance)} బాకీ ఉంది (గడువు తేదీ: ${x.due_date}). దయచేసి చెల్లించగలరు — JP.`
+      : `Hello ${x.party}, gentle reminder for Invoice ${x.id} balance ₹${Math.round(x.balance)} (Due: ${x.due_date}). Thank you — JP.`);
     return `<div class="row-item" style="flex-direction:column;align-items:stretch;">
       <div style="display:flex;justify-content:space-between;">
         <div><b>${x.party}</b> <span class="badge ${x.days>0?'b-red':'b-amber'}">${x.days>0?x.days+'d '+t.overdue:t.pending}</span>
@@ -1255,18 +1255,11 @@ async function flushQueue(showMsg=false) {
   return queue.length === 0;
 }
 
-async function saveAndSync() {
-  apiUrl = $('apiUrl').value.trim();
-  appPin = $('appPin').value.trim();
-  localStorage.setItem('jpt6_api_url', apiUrl);
+async function saveAndSync(silent=false) {
+  apiUrl = DEFAULT_API_URL;
+  appPin = $('appPin') ? $('appPin').value.trim() : appPin;
   localStorage.setItem('jpt6_app_pin', appPin);
-  if (!apiUrl) return showModal('err', lang==='te'?'URL అవసరం':'Missing URL', lang==='te'?'Google Apps Script Web App URL నమోదు చేయండి.':'Please enter your Google Apps Script Web App URL.');
-  if (!apiUrl.startsWith('https://script.google.com/') || !apiUrl.endsWith('/exec')) {
-    return showModal('err', lang==='te'?'తప్పు Web App URL':'Invalid Apps Script URL',
-      lang==='te'?'URL తప్పనిసరిగా https://script.google.com/... తో మొదలై /exec తో ముగియాలి (Google Sheet లింక్ కాదు).'
-                 :'URL must start with https://script.google.com/ and end with /exec (do not paste the Google Sheet URL).');
-  }
-  $('syncStatus').textContent = 'Syncing...';
+  $('syncStatus').textContent = lang==='te' ? 'సింక్ అవుతోంది...' : 'Syncing...';
   await flushQueue(false);
   try {
     const sep = apiUrl.includes('?') ? '&' : '?';
@@ -1276,15 +1269,16 @@ async function saveAndSync() {
       db = { ...EMPTY_DB, ...json.data };
       if (json.openings) openings = { ...EMPTY_OPENINGS, ...json.openings };
       saveLocal(); loadOpeningInputs(); renderAll();
+      $('syncDot').className = 'sync-dot';
       $('syncStatus').textContent = 'Synced ✅ ' + new Date().toLocaleTimeString();
-      toast('Synced with Google Sheet ✅');
+      if (!silent) toast(lang==='te' ? 'గూగుల్ షీట్ సింక్ అయ్యింది ✅' : 'Synced with JP Cloud Sheet ✅');
     } else {
       throw new Error(json.error || 'Bad response');
     }
   } catch (e) {
     $('syncDot').className = 'sync-dot err';
-    $('syncStatus').textContent = 'Sync failed — check URL/PIN';
-    toast('Sync failed: ' + e.message);
+    $('syncStatus').textContent = 'Sync failed — check internet / PIN';
+    if (!silent) toast('Sync failed: ' + e.message);
   }
 }
 
@@ -1315,7 +1309,7 @@ async function saveOpenings() {
 
 function exportBackup() {
   const blob = new Blob([JSON.stringify({ openings, db, exported: new Date().toISOString() }, null, 2)], { type:'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `JPT_V6_backup_${todayStr()}.json`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `JP_backup_${todayStr()}.json`; a.click();
 }
 function importBackup(ev) {
   const file = ev.target.files[0]; if (!file) return;
@@ -1335,7 +1329,7 @@ function exportCSV() {
   db.kernel_sales.forEach(r => rows.push(['Kernel',r.id,r.date,r.customer,r.grade,r.qty,r.rate,r.amount,r.mode,r.due_date]));
   db.byproduct_sales.forEach(r => rows.push(['Byproduct',r.id,r.date,r.buyer,r.item,r.qty,r.rate,r.amount,r.mode,r.due_date]));
   const csv = rows.map(r => r.map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = `JPT_sales_${todayStr()}.csv`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = `JP_sales_${todayStr()}.csv`; a.click();
 }
 
 function renderAll() {
@@ -1369,12 +1363,12 @@ if ('serviceWorker' in navigator) {
 }
 window.addEventListener('online', () => { if (queue.length > 0) flushQueue(true); });
 
-$('apiUrl').value = apiUrl;
 $('appPin').value = appPin;
 loadOpeningInputs();
 refreshPartyDatalist();
 updateQueueUI();
 applyLang();
+if (navigator.onLine) saveAndSync(true);
 </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
-  "name": "Jaya Parameswar Traders",
-  "short_name": "JP Traders",
-  "description": "Jaya Parameswar Traders \u2014 Cashew RCN stock, processing WIP, kernel & byproduct sales, separate costs/EMI, and financial tracking.",
+  "name": "JP",
+  "short_name": "JP",
+  "description": "JP \u2014 Cashew RCN stock, processing WIP, kernel & byproduct sales, separate costs/EMI, and financial tracking.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
